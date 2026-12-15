@@ -130,7 +130,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8">
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-3">
-            <Image src="/images/ghc-logo.png" alt={t.clinic} width={56} height={56} className="rounded-full ring-2 ring-white/25" />
+            <Image src="/images/ghc-logo.png" alt={t.clinic} width={56} height={56} className="rounded-full bg-white p-0.5" />
             <span className="hd text-lg font-bold text-white">{t.clinic}</span>
             <span className="text-[0.95rem]">
               {t.drName} · {t.degrees}

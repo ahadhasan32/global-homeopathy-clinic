@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 import { useBooking } from "./BookingContext";
 
 export default function Header() {
-  const { t, toggleLang, fs, setFs } = useLang();
+  const { t, lang, toggleLang, fs, setFs } = useLang();
   const { open } = useBooking();
   const [menu, setMenu] = useState(false);
 
@@ -33,11 +33,11 @@ export default function Header() {
 
       <header className="sticky top-0 z-30 border-b border-[#E3EAF4] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1200px] items-center gap-3 px-4 py-2.5 sm:px-5 lg:gap-6">
-          <a href="#top" className="flex flex-none items-center gap-3 text-ink">
-            <Image src="/images/ghc-logo.png" alt={t.clinic} width={46} height={46} priority />
+          <a href="#top" className="flex min-w-0 items-center gap-2.5 text-ink sm:gap-3">
+            <Image src="/images/ghc-logo.png" alt={t.clinic} width={46} height={46} priority className="h-10 w-10 sm:h-[46px] sm:w-[46px]" />
             <span className="flex flex-col leading-tight">
-              <span className="hd text-[1.05rem] font-bold text-navy">{t.clinic}</span>
-              <span className="text-[0.8rem] text-muted">{t.drName}</span>
+              <span className="hd text-[0.9rem] font-bold text-navy sm:text-[1.05rem]">{t.clinic}</span>
+              <span className="text-[0.75rem] text-muted sm:text-[0.8rem]">{t.drName}</span>
             </span>
           </a>
 
@@ -74,9 +74,11 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleLang}
-              className="liftb min-h-11 rounded-full border-[1.5px] border-navy bg-white px-3.5 font-semibold text-navy"
+              aria-label={t.langBtn}
+              className="liftb min-h-11 rounded-full border-[1.5px] border-navy bg-white px-3 font-semibold text-navy sm:px-3.5"
             >
-              {t.langBtn}
+              <span className="sm:hidden">{lang === "bn" ? "EN" : "বাং"}</span>
+              <span className="hidden sm:inline">{t.langBtn}</span>
             </button>
             <a
               href="#book"

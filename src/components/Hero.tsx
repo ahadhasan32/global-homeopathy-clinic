@@ -20,7 +20,7 @@ export default function Hero() {
         <div className="pointer-events-none absolute -bottom-52 -left-40 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(160,200,240,0.16)_0%,rgba(160,200,240,0)_70%)]" />
 
         <div className="relative mx-auto flex max-w-[1200px] flex-wrap items-end gap-x-12 gap-y-6 px-6 pt-12">
-          <div className="flex flex-[1_1_480px] flex-col gap-5 pb-20 lg:pb-24">
+          <div className="flex flex-[1_1_480px] flex-col gap-5 pb-4 md:pb-20 lg:pb-24">
             <span className="inline-flex items-center gap-2.5 self-start rounded-full border border-white/30 bg-white/10 py-1.5 pl-2 pr-4 text-[0.95rem] font-semibold">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-brand">
                 <ShieldIcon size={16} />
@@ -55,7 +55,7 @@ export default function Hero() {
             </ul>
           </div>
 
-          <div className="relative flex min-h-[420px] flex-[1_1_420px] items-end justify-center">
+          <div className="relative flex min-h-[340px] flex-[1_1_420px] items-end justify-center md:min-h-[420px]">
             <div className="glow absolute -bottom-[30%] -left-[4%] aspect-square w-[108%] rounded-full" />
             <div className="absolute -bottom-[2%] left-[17%] aspect-square w-[66%] rounded-full border-[1.5px] border-white/10" />
             <Image
@@ -65,15 +65,15 @@ export default function Hero() {
               height={803}
               priority
               sizes="(max-width: 900px) 100vw, 560px"
-              className="relative block h-auto w-full max-w-[560px]"
+              className="relative block h-auto w-full max-w-[380px] md:max-w-[560px]"
             />
-            <div className="absolute bottom-24 left-0 flex items-center gap-3.5 rounded-[20px] bg-white py-4 pl-4 pr-5 text-ink shadow-[0_16px_40px_rgba(10,25,50,0.3)] sm:-left-2">
-              <span className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-[#5C93D3] text-white">
+            <div className="absolute bottom-3 left-0 flex items-center gap-3 rounded-[18px] bg-white py-2.5 pl-3 pr-4 md:bottom-24 md:gap-3.5 md:rounded-[20px] md:py-4 md:pl-4 md:pr-5 text-ink shadow-[0_16px_40px_rgba(10,25,50,0.3)] sm:-left-2">
+              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-gradient-to-br md:h-14 md:w-14 from-brand to-[#5C93D3] text-white">
                 <UsersIcon size={30} />
               </span>
               <span className="flex flex-col leading-tight">
-                <span className="hd text-[2.3rem] font-extrabold text-navy">{t.trustNum}</span>
-                <span className="text-[1.05rem] font-bold text-brand">{t.trustLbl}</span>
+                <span className="hd text-[1.6rem] font-extrabold text-navy md:text-[2.3rem]">{t.trustNum}</span>
+                <span className="text-[0.9rem] font-bold text-brand md:text-[1.05rem]">{t.trustLbl}</span>
               </span>
             </div>
             <div className="absolute right-0 top-8 hidden max-w-[220px] flex-col rounded-2xl bg-white/95 px-3.5 py-2.5 leading-snug text-ink shadow-[0_10px_30px_rgba(10,25,50,0.25)] sm:flex">
@@ -86,7 +86,7 @@ export default function Hero() {
       </section>
 
       {/* Quick actions */}
-      <section aria-label="Quick actions" className="relative z-[2] mx-auto -mt-10 max-w-[1200px] px-6">
+      <section aria-label="Quick actions" className="relative z-[2] mx-auto mt-6 max-w-[1200px] px-6 md:-mt-10">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
             { href: "#book", onClick: () => open("chamber"), icon: <CalendarIcon size={26} />, ...t.qa[0] },
