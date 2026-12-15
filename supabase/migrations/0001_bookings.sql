@@ -43,3 +43,7 @@ create unique index if not exists bookings_trx_unique on public.bookings (trx_id
 alter table public.bookings enable row level security;
 -- No policies on purpose: anon/authenticated users cannot read or write.
 -- The Next.js server uses the service-role key, which bypasses RLS.
+
+-- Newer Supabase projects don't grant table access to API roles automatically.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.bookings to service_role;
