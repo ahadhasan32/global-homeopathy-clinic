@@ -1,51 +1,37 @@
-import { createClient } from "@/lib/supabase/server";
+import { LangProvider } from "@/components/LangProvider";
+import { BookingProvider } from "@/components/BookingContext";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import AboutVideo from "@/components/AboutVideo";
+import Chambers from "@/components/Chambers";
+import Telemedicine from "@/components/Telemedicine";
+import BookingWizard from "@/components/BookingWizard";
+import { Faq, FloatingCall, Footer, Reviews, Videos } from "@/components/Sections";
+import { getTelemedicineCount } from "@/lib/stats";
+
+// Rebuild the page at most every hour so the schedule dates and counter stay fresh.
+export const revalidate = 3600;
 
 export default async function HomePage() {
-  let connectionStatus = "Not tested";
-  let connectionError = "";
-
-  try {
-    const supabase = await createClient();
-
-    const { error } = await supabase
-      .from("profiles")
-      .select("id")
-      .limit(1);
-
-    if (error) {
-      connectionStatus = "Supabase responded, but the query was rejected.";
-      connectionError = error.message;
-    } else {
-      connectionStatus = "Supabase is connected successfully.";
-    }
-  } catch (error) {
-    connectionStatus = "Supabase connection failed.";
-
-    connectionError =
-      error instanceof Error ? error.message : "An unknown error occurred.";
-  }
+  const servedCount = await getTelemedicineCount();
 
   return (
-    <main className="min-h-screen bg-slate-50 px-6 py-16">
-      <div className="mx-auto max-w-2xl rounded-3xl border border-cyan-100 bg-white p-8 shadow-sm">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-cyan-600">
-          Global Homeopathy Clinic
-        </p>
-
-        <h1 className="text-3xl font-bold text-slate-800">
-          Supabase Connection Test
-        </h1>
-
-        <div className="mt-8 rounded-2xl bg-slate-100 p-5">
-          <p className="font-semibold text-slate-800">{connectionStatus}</p>
-
-          {connectionError ? (
-            <p className="mt-3 break-words text-sm text-red-600">
-              {connectionError}
-            </p>
-          ) : null}
-        </div>
-      </div>
-    </main>
+    <LangProvider>
+      <BookingProvider>
+        <Header />
+        <main>
+          <Hero />
+          <AboutVideo />
+          <Chambers />
+          <Telemedicine servedCount={servedCount} />
+          <BookingWizard />
+          <Videos />
+          <Reviews />
+          <Faq />
+        </main>
+        <Footer />
+        <FloatingCall />
+      </BookingProvider>
+    </LangProvider>
   );
 }
