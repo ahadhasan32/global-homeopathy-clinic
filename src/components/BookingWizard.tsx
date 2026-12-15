@@ -92,7 +92,8 @@ export default function BookingWizard() {
   const trxOk = !needsPayment || pay !== "send" || isTrxId(trx);
   const stepOk = step === 1 ? dateOk : step === 2 ? nameOk && phoneOk : trxOk;
 
-  const labels = tele ? t.stepsTele : t.stepsCh;
+  const totalSteps = needsPayment ? 3 : 2;
+  const labels = (tele ? t.stepsTele : t.stepsCh).slice(0, totalSteps);
   const where = tele ? `${t.tabTele} · ${loc === "abroad" ? t.abroad : t.inBd}` : t.chambers[chamber].name;
   const when = tele ? t.teleTimeNote.split(/[।.]/)[0] : date ? fmtDay(lang, date) : "";
 
@@ -109,7 +110,7 @@ export default function BookingWizard() {
       return;
     }
     setTried(false);
-    if (step < 3) {
+    if (step < totalSteps) {
       setStep(step + 1);
       return;
     }
@@ -217,7 +218,7 @@ export default function BookingWizard() {
                       {i < t.tl.length - 1 && <span className="min-h-3.5 w-0.5 flex-1 bg-[#DCE5F2]" />}
                     </span>
                     <span className="flex flex-col pb-3.5 leading-snug">
-                      <span className={`font-bold ${i < 2 ? "text-ink" : "text-muted"}`}>{x.a}</span>
+                      <span className={`font-bold ${i < 2 ? "text-ink" : "text-muted"}`}>{i === 1 && !needsPayment ? t.tlTimeOnly : x.a}</span>
                       <span className="text-sm text-muted">{x.b}</span>
                     </span>
                   </li>
@@ -410,6 +411,12 @@ export default function BookingWizard() {
                       className={`${field} resize-y border-[#C9D6EA] py-3`}
                     />
                   </label>
+                  {!needsPayment && (
+                    <div className="flex flex-col gap-1 rounded-[14px] bg-[#F5F9FD] p-4 text-[0.95rem]">
+                      <span className="font-semibold">{where}</span>
+                      <span className="text-muted">{when}</span>
+                    </div>
+                  )}
                   {/* Honeypot: hidden from people, bots fill it. */}
                   <input
                     type="text"
@@ -441,7 +448,7 @@ export default function BookingWizard() {
                     </span>
                     <span className="mt-1 flex justify-between gap-3 border-t border-[#DCE5F2] pt-2 text-[1.05rem]">
                       <b>{t.payNow}</b>
-                      <b className="hd text-navy">{needsPayment ? money(lang, amount) : t.payAtChamber}</b>
+                      <b className="hd text-navy">{money(lang, amount)}</b>
                     </span>
                   </div>
 
@@ -498,12 +505,13 @@ export default function BookingWizard() {
                       )}
                     </div>
                   )}
-                  {serverErr && (
-                    <p role="alert" className="rounded-xl bg-[#FDECEA] px-4 py-3 text-sm text-danger">
-                      {t.errServer}
-                    </p>
-                  )}
                 </>
+              )}
+
+              {serverErr && (
+                <p role="alert" className="rounded-xl bg-[#FDECEA] px-4 py-3 text-sm text-danger">
+                  {t.errServer}
+                </p>
               )}
 
               <div className="flex items-center gap-2.5">
@@ -525,7 +533,7 @@ export default function BookingWizard() {
                   disabled={sending}
                   className="liftb min-h-14 flex-1 rounded-xl bg-navy text-lg font-bold text-white disabled:opacity-70"
                 >
-                  {sending ? t.sending : step < 3 ? t.next : t.submit}
+                  {sending ? t.sending : step < totalSteps ? t.next : t.submit}
                 </button>
               </div>
             </>
