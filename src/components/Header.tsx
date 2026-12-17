@@ -22,7 +22,7 @@ export default function Header() {
 
   return (
     <>
-      <div className="hidden bg-navy-deep text-[#C5D3EA] text-sm md:block">
+      <div className="hidden bg-indigo text-[#C5D3EA] text-sm md:block">
         <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-x-6 gap-y-1 px-6 py-2">
           <span>{t.topLeft}</span>
           <a href={`tel:${site.serialPhone}`} className="font-semibold text-white hover:text-white">
@@ -31,7 +31,7 @@ export default function Header() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-30 border-b border-[#E3EAF4] bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-line/70 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1200px] items-center gap-3 px-4 py-2.5 sm:px-5 lg:gap-6">
           <a href="#top" className="flex min-w-0 items-center gap-2.5 text-ink sm:gap-3">
             <Image src="/images/ghc-logo.png" alt={t.clinic} width={46} height={46} priority className="h-10 w-10 sm:h-[46px] sm:w-[46px]" />
@@ -43,7 +43,7 @@ export default function Header() {
 
           <nav aria-label="Main" className="hidden flex-1 justify-center gap-x-6 text-base font-medium lg:flex">
             {links.map((l) => (
-              <a key={l.href} href={l.href} className="text-ink hover:text-brand">
+              <a key={l.href} href={l.href} className="relative py-1 text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-marigold after:transition-transform hover:text-navy hover:after:scale-x-100">
                 {l.label}
               </a>
             ))}
@@ -83,7 +83,7 @@ export default function Header() {
             <a
               href="#book"
               onClick={() => open("chamber")}
-              className="liftb hidden min-h-11 items-center rounded-full bg-brand px-5 font-semibold text-white hover:text-white md:inline-flex"
+              className="liftb hidden min-h-11 items-center rounded-full bg-marigold px-5 font-bold text-indigo hover:text-indigo md:inline-flex"
             >
               {t.bookNow}
             </a>
@@ -117,7 +117,7 @@ export default function Header() {
                 open("chamber");
                 setMenu(false);
               }}
-              className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-brand text-white hover:text-white"
+              className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-marigold font-bold text-indigo hover:text-indigo"
             >
               {t.bookNow}
             </a>

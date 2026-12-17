@@ -12,12 +12,12 @@ export function Videos() {
   const showVideos = site.show.videos && ids.length > 0;
 
   return (
-    <section id="videos" className="hero-bg px-6 py-14 text-white">
+    <section id="videos" className="bg-navy px-6 py-12 text-white">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-7">
         {showVideos && (
           <>
             <div>
-              <span className="text-[0.95rem] font-semibold text-[#A9C6EE]">{t.vidEyebrow}</span>
+              
               <h2 className="hd mt-1 text-[clamp(1.75rem,3vw,2.25rem)] font-bold">{t.vidTitle}</h2>
             </div>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -43,7 +43,7 @@ export function Videos() {
           </span>
           <div className="flex flex-wrap gap-2.5">
             {[
-              { href: site.social.facebook, label: "Facebook", icon: <FacebookIcon className="text-[#1868D8]" /> },
+              { href: site.social.facebook, label: "Facebook", icon: <FacebookIcon /> },
               { href: site.social.youtube, label: "YouTube", icon: <YoutubeIcon /> },
               { href: site.social.instagram, label: "Instagram", icon: <InstagramIcon /> },
             ].map((s) => (
@@ -52,7 +52,7 @@ export function Videos() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="liftb inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4.5 font-bold text-navy hover:text-navy"
+                className="liftb inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-5 font-bold text-white hover:border-white hover:text-white"
               >
                 {s.icon}
                 {s.label}
@@ -68,26 +68,26 @@ export function Videos() {
 export function Reviews() {
   const { t } = useLang();
   return (
-    <section id="reviews" className="bg-gradient-to-b from-[#F8FBFE] to-mist px-6 py-12">
+    <section id="reviews" className="px-6 py-12">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
         {site.show.reviews && (
           <div>
-            <span className="text-[0.95rem] font-semibold text-brand">{t.revEyebrow}</span>
+            
             <h2 className="hd mt-1 text-[clamp(1.75rem,3vw,2.25rem)] font-bold">{t.revTitle}</h2>
           </div>
         )}
-        <div className="navy-grad flex flex-wrap items-center justify-between gap-x-7 gap-y-4 rounded-[20px] px-7 py-6 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-4 rounded-[28px] bg-marigold-soft px-8 py-7 text-ink">
           <span className="flex flex-col leading-snug">
             <span className="hd text-[1.4rem] font-bold">{t.fbTitle}</span>
-            <span className="text-[0.95rem] text-[#D3DEEF]">{t.fbSub}</span>
+            <span className="text-[0.98rem] text-muted">{t.fbSub}</span>
           </span>
           <a
             href={site.social.facebookReview}
             target="_blank"
             rel="noopener noreferrer"
-            className="liftb inline-flex min-h-13 items-center gap-2.5 rounded-xl bg-white px-5 font-bold text-navy hover:text-navy"
+            className="liftb inline-flex min-h-13 items-center gap-2.5 rounded-full bg-navy px-6 font-bold text-white hover:text-white"
           >
-            <FacebookIcon size={20} className="text-[#1868D8]" />
+            <FacebookIcon size={20} />
             {t.fbBtn}
           </a>
         </div>
@@ -100,25 +100,41 @@ export function Faq() {
   const { t } = useLang();
   const [open, setOpen] = useState(0);
   return (
-    <section aria-labelledby="faq-title" className="mx-auto flex max-w-[900px] flex-col gap-3 px-6 py-16">
-      <span className="text-[0.95rem] font-semibold text-brand">{t.faqEyebrow}</span>
-      <h2 id="faq-title" className="hd mb-1 text-[clamp(1.6rem,3vw,2rem)] font-bold">
+    <section aria-labelledby="faq-title" className="mx-auto grid max-w-[1200px] gap-x-12 gap-y-6 px-6 py-20 lg:grid-cols-[0.8fr_1.2fr]">
+      <h2 id="faq-title" className="hd text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-tight">
         {t.faqTitle}
       </h2>
-      {t.faqs.map((f, i) => (
-        <div key={f.q} className="lift rounded-[14px] border border-[#DCE5F2] bg-white">
-          <button
-            type="button"
-            aria-expanded={open === i}
-            onClick={() => setOpen(open === i ? -1 : i)}
-            className="flex min-h-14 w-full items-center justify-between gap-3 px-4.5 py-3.5 text-left text-[1.05rem] font-semibold text-ink"
-          >
-            {f.q}
-            <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-mist text-xl text-brand">{open === i ? "−" : "+"}</span>
-          </button>
-          {open === i && <p className="px-4.5 pb-4 text-base text-muted">{f.a}</p>}
-        </div>
-      ))}
+      <div className="flex flex-col border-t border-line">
+        {t.faqs.map((f, i) => {
+          const isOpen = open === i;
+          return (
+            <div key={f.q} className="border-b border-line">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`faq-${i}`}
+                onClick={() => setOpen(isOpen ? -1 : i)}
+                className="flex min-h-16 w-full items-center justify-between gap-4 py-4 text-left text-[1.1rem] font-semibold text-ink"
+              >
+                {f.q}
+                <span
+                  aria-hidden
+                  className={`flex h-9 w-9 flex-none items-center justify-center rounded-full text-xl transition-[transform,background-color,color] duration-300 motion-reduce:transition-none ${
+                    isOpen ? "rotate-45 bg-marigold text-indigo" : "bg-mist text-navy"
+                  }`}
+                >
+                  +
+                </span>
+              </button>
+              <div id={`faq-${i}`} className="accordion" data-open={isOpen}>
+                <div>
+                  <p className="max-w-[62ch] pb-5 pr-12 text-[1.02rem] text-muted">{f.a}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -126,7 +142,7 @@ export function Faq() {
 export function Footer() {
   const { t } = useLang();
   return (
-    <footer className="bg-gradient-to-b from-[#1E3A62] to-navy-deep px-6 pb-28 pt-14 text-[#C5D3EA]">
+    <footer className="bg-indigo px-6 pb-28 pt-16 text-[#C5D3EA] md:pb-12">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8">
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-3">
@@ -151,7 +167,7 @@ export function Footer() {
               <span>{t.chambers[c].rule}</span>
               {c === "dhaka" && (
                 <a href={site.maps.dhakaLink} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#9FC6F2] hover:text-white">
-                  {t.directions} →
+                  {t.directions}
                 </a>
               )}
             </div>
@@ -171,7 +187,7 @@ export function FloatingCall() {
   return (
     <a
       href={`tel:${site.serialPhone}`}
-      className="liftb fixed bottom-4 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-navy pl-4 pr-5 font-bold text-white shadow-[0_8px_22px_rgba(23,41,74,0.3)] hover:text-white"
+      className="liftb fixed bottom-4 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-marigold pl-4 pr-5 font-bold text-indigo shadow-[0_10px_26px_rgba(14,34,64,0.35)] hover:text-indigo md:hidden"
     >
       <PhoneIcon />
       {t.fab}

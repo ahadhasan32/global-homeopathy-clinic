@@ -160,16 +160,15 @@ export default function BookingWizard() {
   const border = (bad: boolean) => (bad ? "border-danger" : "border-[#C9D6EA]");
 
   return (
-    <section id="book" className="bg-gradient-to-b from-mist to-[#F8FBFE] px-6 py-16">
+    <section id="book" className="bg-mist px-6 py-20">
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-9">
         <div className="flex flex-[1_1_320px] flex-col gap-4">
-          <span className="text-[0.95rem] font-semibold text-brand">{t.bookEyebrow}</span>
-          <h2 className="hd text-[clamp(1.75rem,3vw,2.25rem)] font-bold leading-tight">{t.bookTitle}</h2>
+          <h2 className="hd text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-tight">{t.bookTitle}</h2>
           <p className="text-muted">{t.bookSub}</p>
           <ol className="mt-1 flex flex-col gap-3">
             {t.howSteps.map((h, i) => (
               <li key={h.a} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-navy text-sm font-bold text-white">{num(lang, i + 1)}</span>
+                <span className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-marigold text-sm font-bold text-indigo">{num(lang, i + 1)}</span>
                 <span className="flex flex-col leading-snug">
                   <span className="font-bold">{h.a}</span>
                   <span className="text-sm text-muted">{h.b}</span>
@@ -179,14 +178,14 @@ export default function BookingWizard() {
           </ol>
           <a
             href={`tel:${site.serialPhone}`}
-            className="lift mt-1 flex items-center gap-3 rounded-[14px] border border-line bg-white px-4 py-3.5 font-semibold text-ink hover:text-ink"
+            className="mt-1 flex items-center gap-3 rounded-full border border-line bg-white px-4 py-3.5 font-semibold text-ink hover:text-ink"
           >
             <PhoneIcon className="text-brand" />
             {t.callBook}
           </a>
         </div>
 
-        <div className="flex min-w-0 flex-[1.5_1_480px] flex-col gap-5 rounded-[22px] bg-white p-[clamp(18px,3vw,28px)] shadow-[0_12px_40px_rgba(23,41,74,0.08)]">
+        <div className="flex min-w-0 flex-[1.5_1_480px] flex-col gap-5 rounded-[28px] border border-line bg-white p-[clamp(18px,3vw,32px)]">
           {doneRef ? (
             <div className="flex flex-col gap-5" role="status">
               <div className="flex items-center gap-3.5">

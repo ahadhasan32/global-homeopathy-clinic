@@ -1,18 +1,32 @@
 @import "tailwindcss";
 
+/*
+ * Palette
+ *   indigo   #0E2240  deep ground for hero, telemedicine, footer (from the GHC logo navy)
+ *   navy     #1B3A66  logo navy: headings, primary buttons
+ *   brand    #1F5FAE  links and interactive blue
+ *   marigold #F2A516  the one warm accent: main call to action, ticker
+ *   sky      #DCE8F7  soft surface behind the portrait and chips
+ *   leaf     #1E8A5A  "live" and success states
+ */
 @theme {
-  --color-navy: #23406b;
-  --color-navy-deep: #1a3254;
-  --color-ink: #17294a;
-  --color-brand: #2f6cb3;
-  --color-mist: #eef4fb;
-  --color-muted: #44557a;
-  --color-line: #d5e1f0;
+  --color-indigo: #0e2240;
+  --color-navy: #1b3a66;
+  --color-navy-deep: #0e2240;
+  --color-ink: #13284a;
+  --color-brand: #1f5fae;
+  --color-marigold: #f2a516;
+  --color-marigold-soft: #fff3d9;
+  --color-sky: #dce8f7;
+  --color-mist: #eef3fa;
+  --color-muted: #4a5b7c;
+  --color-line: #d6e0ee;
+  --color-leaf: #1e8a5a;
   --color-danger: #b42318;
   --color-bkash: #e2136e;
   --color-wa: #1e8e4e;
   --font-sans: var(--font-bn-sans), system-ui, sans-serif;
-  --font-serif: var(--font-bn-serif), Georgia, serif;
+  --font-display: var(--font-bn-display), var(--font-bn-sans), system-ui, sans-serif;
 }
 
 /* Text size control (A− / A+) scales every rem-based size. */
@@ -28,65 +42,245 @@ html[data-fs="2"] {
 }
 
 body {
-  background: #fff;
+  background: #fafbfd;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1.125rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
+/* Display face, set wide. */
 .hd {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.01em;
+}
+.hd-xwide {
+  font-variation-settings: "wdth" 125;
 }
 
 :focus-visible {
-  outline: 3px solid #7fb0ea;
-  outline-offset: 2px;
+  outline: 3px solid var(--color-marigold);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 section[id] {
   scroll-margin-top: 5.5rem;
 }
 
-.lift {
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
-}
-.lift:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 34px rgba(23, 41, 74, 0.14);
-}
+/* Cards stay still on hover; only buttons respond. */
 .liftb {
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 .liftb:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(23, 41, 74, 0.18);
+  filter: brightness(1.05);
+}
+.liftb:active {
+  transform: translateY(1px);
 }
 
+/* Section grounds (class names the booking form and footer already use). */
 .hero-bg {
-  background: linear-gradient(135deg, #1c365c 0%, #24426e 55%, #2e5486 100%);
+  background-color: var(--color-indigo);
+  background-image: radial-gradient(ellipse 80% 60% at 85% 10%, rgba(73, 125, 196, 0.35), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(242, 165, 22, 0.08), transparent 70%);
 }
 .navy-grad {
-  background: linear-gradient(135deg, #23406b 0%, #2e5486 100%);
+  background: var(--color-navy);
 }
 .tele-grad {
-  background: linear-gradient(135deg, #2a62a6 0%, #3672b8 100%);
+  background: var(--color-indigo);
 }
-.glow {
-  background: radial-gradient(circle at 50% 42%, rgba(120, 172, 232, 0.95) 0%, rgba(84, 141, 212, 0.7) 30%, rgba(55, 112, 186, 0.35) 52%, rgba(47, 108, 179, 0) 70%);
+
+/* ---------- Globules: the sugar pills of homeopathy ---------- */
+.globule {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f4f7fc 38%, #c9d8ee 78%, #a9bfdf 100%);
+  box-shadow: 0 6px 14px rgba(6, 18, 40, 0.28);
+}
+
+/* ---------- Hero: one orchestrated page-load moment ---------- */
+@keyframes arch-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes doc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes globule-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-120px) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes globule-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+@keyframes text-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-arch {
+  animation: arch-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-doc {
+  animation: doc-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+}
+.anim-text {
+  animation: text-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-globule {
+  animation: globule-drop 0.9s cubic-bezier(0.3, 0.8, 0.3, 1.2) both, globule-float 7s ease-in-out infinite;
+}
+.anim-orbit {
+  animation: orbit 80s linear infinite;
+}
+
+/* ---------- Schedule ticker ---------- */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker 38s linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Route map: the doctor's monthly trips ---------- */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.route-path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+}
+.in-view .route-path {
+  animation: draw 2.2s cubic-bezier(0.45, 0, 0.2, 1) 0.2s forwards;
+}
+.route-stop {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.in-view .route-stop {
+  opacity: 1;
+}
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* ---------- Telemedicine arcs: a signal travelling abroad ---------- */
+@keyframes signal {
+  from {
+    stroke-dashoffset: 260;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.signal {
+  stroke-dasharray: 18 242;
+  animation: signal 3.6s linear infinite;
+}
+
+/* ---------- FAQ: smooth open/close ---------- */
+.accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion > div {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .lift,
+  .anim-arch,
+  .anim-doc,
+  .anim-text,
+  .anim-globule,
+  .anim-orbit,
+  .ticker-track,
+  .pulse,
+  .signal {
+    animation: none !important;
+  }
+  .route-path {
+    stroke-dashoffset: 0;
+  }
+  .in-view .route-path {
+    animation: none;
+  }
+  .route-stop {
+    opacity: 1;
+  }
+  .accordion,
   .liftb {
     transition: none;
-  }
-  .lift:hover,
-  .liftb:hover {
-    transform: none;
   }
 }

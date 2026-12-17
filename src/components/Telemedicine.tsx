@@ -39,9 +39,43 @@ function Counter({ value }: { value: number }) {
   }, [value]);
 
   return (
-    <span ref={ref} className="hd text-[clamp(2.25rem,5vw,3.25rem)] font-extrabold leading-none tabular-nums">
+    <span ref={ref} className="hd text-[clamp(2.6rem,5.5vw,3.6rem)] font-extrabold leading-none tabular-nums text-marigold">
       {count(lang, shown)}+
     </span>
+  );
+}
+
+/** Arcs from Bangladesh out to where patients write in from; a short dash travels along each. */
+const ARCS = [
+  "M470 150 Q 380 40 250 70", // Middle East
+  "M470 150 Q 330 10 120 50", // Europe
+  "M470 150 Q 560 30 640 60", // East Asia
+  "M470 150 Q 560 160 610 230", // Australia
+  "M470 150 Q 250 -40 20 90", // North America
+];
+const DOTS = [
+  [250, 70],
+  [120, 50],
+  [640, 60],
+  [610, 230],
+  [20, 90],
+];
+
+function Arcs() {
+  return (
+    <svg aria-hidden viewBox="0 0 660 260" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full opacity-70">
+      {ARCS.map((d, i) => (
+        <g key={d}>
+          <path d={d} fill="none" stroke="#2C5288" strokeWidth="1.2" />
+          <path d={d} pathLength={260} className="signal" fill="none" stroke="#F2A516" strokeWidth="2.4" strokeLinecap="round" style={{ animationDelay: `${i * 0.7}s` }} />
+        </g>
+      ))}
+      {DOTS.map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" fill="#7FA6DA" />
+      ))}
+      <circle className="pulse" cx="470" cy="150" r="7" fill="none" stroke="#F2A516" strokeWidth="1.5" />
+      <circle cx="470" cy="150" r="6" fill="#F2A516" />
+    </svg>
   );
 }
 
@@ -50,51 +84,53 @@ export default function Telemedicine({ servedCount }: { servedCount: number }) {
   const { open } = useBooking();
 
   return (
-    <section id="tele" className="px-6 pb-16 pt-4">
-      <div className="tele-grad relative mx-auto flex max-w-[1200px] flex-col gap-8 overflow-hidden rounded-[28px] px-[clamp(22px,4vw,56px)] py-12 text-white">
-        <div className="pointer-events-none absolute -right-44 -top-56 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_70%)]" />
-        <div className="relative flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <div className="flex-[1_1_520px]">
-            <span className="text-[0.95rem] font-semibold text-[#E1ECFA]">{t.teleEyebrow}</span>
-            <h2 className="hd mb-2.5 mt-1.5 text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold leading-tight">{t.teleTitle}</h2>
-            <p className="max-w-[620px] text-lg text-[#EAF2FC]">{t.teleSub}</p>
+    <section id="tele" className="px-4 pb-20 sm:px-6">
+      <div className="tele-grad relative mx-auto flex max-w-[1200px] flex-col gap-10 overflow-hidden rounded-[32px] px-[clamp(22px,4vw,56px)] py-14 text-white">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[300px]">
+          <Arcs />
+        </div>
+
+        <div className="relative flex flex-wrap items-end justify-between gap-x-10 gap-y-8 pt-24 sm:pt-28">
+          <div className="flex-[1_1_480px]">
+            <h2 className="hd mb-3 text-[clamp(1.9rem,3.6vw,2.8rem)] font-bold leading-tight">{t.teleTitle}</h2>
+            <p className="max-w-[58ch] text-[1.1rem] text-[#C9D6EA]">{t.teleSub}</p>
           </div>
-          <div className="flex min-w-[230px] flex-col gap-0.5 rounded-[18px] bg-white px-6 py-5 text-ink">
-            <span className="text-sm text-muted">{t.feeLbl}</span>
-            <span className="hd text-[2.1rem] font-extrabold text-navy">{money(lang, site.fees.telemedicine)}</span>
-            <span className="text-sm text-muted">{t.medLater}</span>
+          <div className="flex flex-col gap-2">
+            <span className="inline-flex items-center gap-2 self-start rounded-full bg-leaf/90 px-3 py-1 text-sm font-bold">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#B8F5CF] motion-reduce:animate-none" />
+              {t.live}
+            </span>
+            <Counter value={servedCount} />
+            <span className="max-w-[260px] text-[1rem] text-[#C9D6EA]">{t.counterLbl}</span>
           </div>
         </div>
 
-        <div className="relative flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[20px] border border-white/25 bg-white/10 px-6 py-5">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[rgba(30,142,78,0.9)] px-3 py-1 text-sm font-bold">
-            <span className="h-2 w-2 rounded-full bg-[#B8F5CF]" />
-            {t.live}
-          </span>
-          <Counter value={servedCount} />
-          <span className="max-w-[360px] text-lg text-[#EAF2FC]">{t.counterLbl}</span>
-        </div>
-
-        <ol className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* A real sequence, so it is numbered */}
+        <ol className="relative grid grid-cols-1 gap-px overflow-hidden rounded-[22px] bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
           {t.teleSteps.map((s, i) => (
-            <li key={s.a} className="lift flex flex-col gap-2 rounded-[18px] border border-white/20 bg-white/10 p-5">
-              <span className="hd flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg font-extrabold text-brand">{num(lang, i + 1)}</span>
+            <li key={s.a} className="flex flex-col gap-2 bg-indigo p-6">
+              <span className="hd text-[1.6rem] font-extrabold leading-none text-marigold">{num(lang, i + 1)}</span>
               <span className="text-[1.15rem] font-bold">{s.a}</span>
-              <span className="text-[0.95rem] text-[#EAF2FC]">{s.b}</span>
+              <span className="text-[0.98rem] text-[#C9D6EA]">{s.b}</span>
             </li>
           ))}
         </ol>
 
-        <div className="relative flex flex-wrap items-center justify-between gap-x-7 gap-y-3 border-t border-white/25 pt-6">
-          <span className="max-w-[680px] text-[1.05rem]">{t.anywhere}</span>
+        <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <span className="flex items-baseline gap-3">
+            <span className="text-[0.95rem] text-[#C9D6EA]">{t.feeLbl}</span>
+            <span className="hd text-[2rem] font-extrabold">{money(lang, site.fees.telemedicine)}</span>
+            <span className="text-[0.95rem] text-[#C9D6EA]">{t.medLater}</span>
+          </span>
           <a
             href="#book"
             onClick={() => open("tele")}
-            className="liftb inline-flex min-h-13 items-center rounded-xl bg-white px-6 font-bold text-navy hover:text-navy"
+            className="liftb inline-flex min-h-14 items-center rounded-full bg-marigold px-7 text-lg font-bold text-indigo hover:text-indigo"
           >
             {t.teleBook}
           </a>
         </div>
+        <p className="relative -mt-4 max-w-[70ch] text-[0.98rem] text-[#C9D6EA]">{t.anywhere}</p>
       </div>
     </section>
   );

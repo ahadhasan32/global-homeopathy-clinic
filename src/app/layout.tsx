@@ -1,19 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Bengali, Noto_Serif_Bengali } from "next/font/google";
+import { Anek_Bangla, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 
-const sans = Noto_Sans_Bengali({
+/** Body text: Hind Siliguri reads clearly at large sizes for older patients. */
+const sans = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-bn-sans",
   display: "swap",
 });
 
-const serif = Noto_Serif_Bengali({
+/** Headlines: Anek Bangla, set wide via its width axis. */
+const display = Anek_Bangla({
   subsets: ["bengali", "latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-bn-serif",
+  axes: ["wdth"],
+  variable: "--font-bn-display",
   display: "swap",
 });
 
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#23406B",
+  themeColor: "#0E2240",
   width: "device-width",
   initialScale: 1,
 };
@@ -84,7 +86,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="bn" data-fs="0" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="bn" data-fs="0" className={`${sans.variable} ${display.variable}`}>
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
