@@ -55,9 +55,6 @@ const bn = {
   nav: { about: "চিকিৎসক", chambers: "চেম্বার ও সূচি", tele: "টেলিমেডিসিন", videos: "ভিডিও", reviews: "রিভিউ" },
   bookNow: "সিরিয়াল নিন",
   menu: "মেনু",
-  textSize: "লেখার আকার",
-  smaller: "লেখা ছোট করুন",
-  bigger: "লেখা বড় করুন",
 
   heroTitle: "বিশ্বস্ত হোমিওপ্যাথি, ২৬ বছরের অভিজ্ঞতায়",
   heroSub: "সনদপ্রাপ্ত হোমিওপ্যাথিক চিকিৎসকের কাছে ঢাকা ও কুষ্টিয়ার চেম্বারে চিকিৎসা নিন, অথবা দেশ-বিদেশের যেকোনো জায়গা থেকে টেলিমেডিসিনে।",
@@ -235,9 +232,6 @@ const en: Dict = {
   nav: { about: "Doctor", chambers: "Chambers & schedule", tele: "Telemedicine", videos: "Videos", reviews: "Reviews" },
   bookNow: "Get a serial",
   menu: "Menu",
-  textSize: "Text size",
-  smaller: "Smaller text",
-  bigger: "Bigger text",
 
   heroTitle: "Trusted homeopathy, backed by 26 years of experience",
   heroSub: "See a certified homeopathic physician at our Dhaka and Kushtia chambers, or through telemedicine from anywhere in Bangladesh or abroad.",

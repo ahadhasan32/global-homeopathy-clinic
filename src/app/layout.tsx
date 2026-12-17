@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Bangla, Hind_Siliguri } from "next/font/google";
+import { Baloo_Da_2, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 
@@ -11,10 +11,10 @@ const sans = Hind_Siliguri({
   display: "swap",
 });
 
-/** Headlines: Anek Bangla, set wide via its width axis. */
-const display = Anek_Bangla({
+/** Headlines: Baloo Da 2, bold and rounded with standard Bangla numerals. */
+const display = Baloo_Da_2({
   subsets: ["bengali", "latin"],
-  axes: ["wdth"],
+  weight: ["600", "700", "800"],
   variable: "--font-bn-display",
   display: "swap",
 });
@@ -86,7 +86,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="bn" data-fs="0" className={`${sans.variable} ${display.variable}`}>
+    <html lang="bn" className={`${sans.variable} ${display.variable}`}>
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

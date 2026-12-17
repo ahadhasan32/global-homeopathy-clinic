@@ -67,14 +67,14 @@ function Arcs() {
       {ARCS.map((d, i) => (
         <g key={d}>
           <path d={d} fill="none" stroke="#2C5288" strokeWidth="1.2" />
-          <path d={d} pathLength={260} className="signal" fill="none" stroke="#F2A516" strokeWidth="2.4" strokeLinecap="round" style={{ animationDelay: `${i * 0.7}s` }} />
+          <path d={d} pathLength={260} className="signal" fill="none" stroke="#EBB55A" strokeWidth="2.4" strokeLinecap="round" style={{ animationDelay: `${i * 0.7}s` }} />
         </g>
       ))}
       {DOTS.map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" fill="#7FA6DA" />
       ))}
-      <circle className="pulse" cx="470" cy="150" r="7" fill="none" stroke="#F2A516" strokeWidth="1.5" />
-      <circle cx="470" cy="150" r="6" fill="#F2A516" />
+      <circle className="pulse" cx="470" cy="150" r="7" fill="none" stroke="#EBB55A" strokeWidth="1.5" />
+      <circle cx="470" cy="150" r="6" fill="#EBB55A" />
     </svg>
   );
 }

@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 import { useBooking } from "./BookingContext";
 
 export default function Header() {
-  const { t, lang, toggleLang, fs, setFs } = useLang();
+  const { t, lang, toggleLang } = useLang();
   const { open } = useBooking();
   const [menu, setMenu] = useState(false);
 
@@ -50,27 +50,6 @@ export default function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
-            <div role="group" aria-label={t.textSize} className="hidden overflow-hidden rounded-full border-[1.5px] border-line sm:flex">
-              <button
-                type="button"
-                onClick={() => setFs(fs - 1)}
-                aria-label={t.smaller}
-                disabled={fs === 0}
-                className="h-10 w-10 bg-white text-sm font-bold text-navy disabled:opacity-35"
-              >
-                A−
-              </button>
-              <span className="w-px bg-line" />
-              <button
-                type="button"
-                onClick={() => setFs(fs + 1)}
-                aria-label={t.bigger}
-                disabled={fs === 2}
-                className="h-10 w-10 bg-white text-lg font-bold text-navy disabled:opacity-35"
-              >
-                A+
-              </button>
-            </div>
             <button
               type="button"
               onClick={toggleLang}
@@ -106,11 +85,6 @@ export default function Header() {
                 {l.label}
               </a>
             ))}
-            <div className="mt-3 flex items-center gap-2 sm:hidden">
-              <span className="text-sm text-muted">{t.textSize}</span>
-              <button type="button" onClick={() => setFs(fs - 1)} disabled={fs === 0} aria-label={t.smaller} className="h-10 w-10 rounded-full border border-line disabled:opacity-35">A−</button>
-              <button type="button" onClick={() => setFs(fs + 1)} disabled={fs === 2} aria-label={t.bigger} className="h-10 w-10 rounded-full border border-line text-lg disabled:opacity-35">A+</button>
-            </div>
             <a
               href="#book"
               onClick={() => {

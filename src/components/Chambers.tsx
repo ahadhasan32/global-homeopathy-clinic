@@ -49,12 +49,12 @@ function RouteMap({ kDate, dDate }: { kDate: string; dDate: string }) {
         <path d="M250 -10 C 280 60, 250 110, 300 160 S 330 220, 360 250" fill="none" stroke="#2F5C96" strokeWidth="14" strokeLinecap="round" opacity="0.55" />
         <path d="M250 -10 C 280 60, 250 110, 300 160 S 330 220, 360 250" fill="none" stroke="#3E73B5" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
         {/* route */}
-        <path className="route-path" d="M452 150 C 380 190, 260 170, 178 118 C 140 94, 118 82, 92 62" fill="none" stroke="#F2A516" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M452 150 C 380 190, 260 170, 178 118 C 140 94, 118 82, 92 62" fill="none" stroke="#F2A516" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" opacity="0.5" />
+        <path className="route-path" d="M452 150 C 380 190, 260 170, 178 118 C 140 94, 118 82, 92 62" fill="none" stroke="#EBB55A" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M452 150 C 380 190, 260 170, 178 118 C 140 94, 118 82, 92 62" fill="none" stroke="#EBB55A" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" opacity="0.5" />
         {stops.map((s, i) => (
           <g key={s.key} className="route-stop" style={{ transitionDelay: `${0.3 + i * 0.7}s` }}>
-            {s.main && <circle className="pulse" cx={s.x} cy={s.y} r="12" fill="none" stroke="#F2A516" strokeWidth="2" />}
-            <circle cx={s.x} cy={s.y} r={s.main ? 10 : 7} fill={s.main ? "#F2A516" : "#FFFFFF"} stroke="#0E2240" strokeWidth="3" />
+            {s.main && <circle className="pulse" cx={s.x} cy={s.y} r="12" fill="none" stroke="#EBB55A" strokeWidth="2" />}
+            <circle cx={s.x} cy={s.y} r={s.main ? 10 : 7} fill={s.main ? "#EBB55A" : "#FFFFFF"} stroke="#0E2240" strokeWidth="3" />
             <text x={s.x} y={s.y + (s.main ? 34 : -18)} textAnchor="middle" fill="#FFFFFF" fontSize="21" fontWeight="700" fontFamily="var(--font-display)">
               {t.chambers[s.key].short}
             </text>

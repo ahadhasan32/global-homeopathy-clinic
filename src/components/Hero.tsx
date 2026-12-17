@@ -68,7 +68,7 @@ export default function Hero() {
               {t.certified}
             </span>
             <h1
-              className="hd hd-xwide anim-text text-[clamp(2.3rem,5.2vw,4rem)] font-extrabold leading-[1.15]"
+              className="hd anim-text text-[clamp(2.3rem,5.2vw,4rem)] font-extrabold leading-[1.15]"
               style={{ animationDelay: "0.12s" }}
             >
               {t.heroTitle}
@@ -131,9 +131,9 @@ export default function Hero() {
               />
             ))}
 
-            {/* Next district visit, in the arch's empty upper corner */}
+            {/* Next district visit, in the arch's empty upper-right corner, clear of the headline */}
             <div
-              className="anim-text absolute -left-6 top-[4%] flex max-w-[190px] flex-col rounded-2xl bg-white px-4 py-3 leading-snug text-ink shadow-[0_14px_30px_rgba(6,18,40,0.35)] sm:-left-12"
+              className="anim-text absolute -right-4 top-[4%] flex max-w-[190px] flex-col rounded-2xl bg-white px-4 py-3 leading-snug text-ink shadow-[0_14px_30px_rgba(6,18,40,0.35)] sm:-right-10"
               style={{ animationDelay: "1s" }}
             >
               <span className="text-[0.8rem] font-bold text-brand">{t.nextDistrict}</span>

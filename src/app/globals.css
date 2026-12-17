@@ -5,7 +5,7 @@
  *   indigo   #0E2240  deep ground for hero, telemedicine, footer (from the GHC logo navy)
  *   navy     #1B3A66  logo navy: headings, primary buttons
  *   brand    #1F5FAE  links and interactive blue
- *   marigold #F2A516  the one warm accent: main call to action, ticker
+ *   marigold #EBB55A  the one warm accent (soft saffron): main call to action, ticker
  *   sky      #DCE8F7  soft surface behind the portrait and chips
  *   leaf     #1E8A5A  "live" and success states
  */
@@ -15,8 +15,8 @@
   --color-navy-deep: #0e2240;
   --color-ink: #13284a;
   --color-brand: #1f5fae;
-  --color-marigold: #f2a516;
-  --color-marigold-soft: #fff3d9;
+  --color-marigold: #ebb55a;
+  --color-marigold-soft: #fbf1df;
   --color-sky: #dce8f7;
   --color-mist: #eef3fa;
   --color-muted: #4a5b7c;
@@ -29,16 +29,8 @@
   --font-display: var(--font-bn-display), var(--font-bn-sans), system-ui, sans-serif;
 }
 
-/* Text size control (A− / A+) scales every rem-based size. */
 html {
-  font-size: 100%;
   scroll-behavior: smooth;
-}
-html[data-fs="1"] {
-  font-size: 112.5%;
-}
-html[data-fs="2"] {
-  font-size: 125%;
 }
 
 body {
@@ -51,14 +43,9 @@ body {
   overflow-x: clip;
 }
 
-/* Display face, set wide. */
+/* Display face: Baloo Da 2, bold and rounded. */
 .hd {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 112;
-  letter-spacing: -0.01em;
-}
-.hd-xwide {
-  font-variation-settings: "wdth" 125;
 }
 
 :focus-visible {
