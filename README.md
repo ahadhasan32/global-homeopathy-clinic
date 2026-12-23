@@ -44,5 +44,5 @@ Built with **Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Supabase**
 - `fees.chamber`: chamber serial fee (0 = pay at the chamber)
 - `youtube.introVideoId` and `youtube.videoIds`
 - `social.*`: Facebook, YouTube, Instagram, Facebook review links
-- Dhaka chamber hours, Daulatpur street address (`dhakaHours` and `chambers` in `i18n.ts`)
+- Daulatpur street address (`chambers` in `i18n.ts`)
 - Turn on `show.videos` / `show.reviews` when content is ready

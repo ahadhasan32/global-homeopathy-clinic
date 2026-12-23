@@ -95,7 +95,7 @@ const bn = {
     kushtia: { name: "কুষ্টিয়া চেম্বার", short: "কুষ্টিয়া", addr: "নুরুন নাহার হাসপাতাল, চৌড়হাস, কুষ্টিয়া", rule: "প্রতি মাসের ২য় শুক্রবার" },
     daulatpur: { name: "দৌলতপুর চেম্বার", short: "দৌলতপুর", addr: "দৌলতপুর, কুষ্টিয়া", rule: "প্রতি মাসের ৪র্থ শুক্রবার" },
   },
-  dhakaHours: "", // shown next to the Dhaka schedule once filled in
+  dhakaHours: "বিকাল ৫টা – রাত ৯টা",
   bookAny: "যেকোনো দিনে সিরিয়াল নিন",
   bookThis: "পরবর্তী তারিখে সিরিয়াল নিন",
   districtTitle: "পরবর্তী কুষ্টিয়া ও দৌলতপুর চেম্বারের তারিখ",
@@ -278,7 +278,7 @@ const en: Dict = {
     kushtia: { name: "Kushtia chamber", short: "Kushtia", addr: "Nurun Nahar Hospital, Chourhash, Kushtia", rule: "2nd Friday of every month" },
     daulatpur: { name: "Daulatpur chamber", short: "Daulatpur", addr: "Daulatpur, Kushtia", rule: "4th Friday of every month" },
   },
-  dhakaHours: "",
+  dhakaHours: "5 PM – 9 PM",
   bookAny: "Book any day",
   bookThis: "Book the next date",
   districtTitle: "Next Kushtia & Daulatpur chamber dates",

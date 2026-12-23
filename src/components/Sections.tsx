@@ -77,7 +77,7 @@ export function Reviews() {
             <h2 className="hd mt-1 text-[clamp(1.75rem,3vw,2.25rem)] font-bold">{t.revTitle}</h2>
           </div>
         )}
-        <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-4 rounded-[28px] bg-marigold-soft px-8 py-7 text-ink">
+        <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-4 rounded-[28px] bg-aqua-soft px-8 py-7 text-ink">
           <span className="flex flex-col leading-snug">
             <span className="hd text-[1.4rem] font-bold">{t.fbTitle}</span>
             <span className="text-[0.98rem] text-muted">{t.fbSub}</span>
@@ -121,7 +121,7 @@ export function Faq() {
                 <span
                   aria-hidden
                   className={`flex h-9 w-9 flex-none items-center justify-center rounded-full text-xl transition-[transform,background-color,color] duration-300 motion-reduce:transition-none ${
-                    isOpen ? "rotate-45 bg-marigold text-indigo" : "bg-mist text-navy"
+                    isOpen ? "rotate-45 bg-aqua text-indigo" : "bg-mist text-navy"
                   }`}
                 >
                   +
@@ -198,7 +198,7 @@ export function FloatingCall() {
   return (
     <a
       href={`tel:${site.serialPhone}`}
-      className="liftb fixed bottom-4 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-marigold pl-4 pr-5 font-bold text-indigo shadow-[0_10px_26px_rgba(14,34,64,0.35)] hover:text-indigo md:hidden"
+      className="liftb fixed bottom-4 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-aqua pl-4 pr-5 font-bold text-indigo shadow-[0_10px_26px_rgba(14,34,64,0.35)] hover:text-indigo md:hidden"
     >
       <PhoneIcon />
       {t.fab}

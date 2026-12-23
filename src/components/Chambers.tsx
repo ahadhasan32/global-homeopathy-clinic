@@ -49,12 +49,12 @@ function RouteMap({ kDate, dDate }: { kDate: string; dDate: string }) {
         <path d="M250 -10 C 280 60, 250 110, 300 160 S 330 220, 360 250" fill="none" stroke="#2F5C96" strokeWidth="14" strokeLinecap="round" opacity="0.55" />
         <path d="M250 -10 C 280 60, 250 110, 300 160 S 330 220, 360 250" fill="none" stroke="#3E73B5" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
         {/* route */}
-        <path className="route-path" d="M452 150 C 380 190, 260 170, 178 118 C 140 94, 118 82, 92 62" fill="none" stroke="#EBB55A" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M452 150 C 380 190, 260 170, 178 118 C 140 94, 118 82, 92 62" fill="none" stroke="#EBB55A" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" opacity="0.5" />
+        <path className="route-path" d="M452 150 C 380 190, 260 170, 178 118 C 140 94, 118 82, 92 62" fill="none" stroke="#74dde6" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M452 150 C 380 190, 260 170, 178 118 C 140 94, 118 82, 92 62" fill="none" stroke="#74dde6" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" opacity="0.5" />
         {stops.map((s, i) => (
           <g key={s.key} className="route-stop" style={{ transitionDelay: `${0.3 + i * 0.7}s` }}>
-            {s.main && <circle className="pulse" cx={s.x} cy={s.y} r="12" fill="none" stroke="#EBB55A" strokeWidth="2" />}
-            <circle cx={s.x} cy={s.y} r={s.main ? 10 : 7} fill={s.main ? "#EBB55A" : "#FFFFFF"} stroke="#0E2240" strokeWidth="3" />
+            {s.main && <circle className="pulse" cx={s.x} cy={s.y} r="12" fill="none" stroke="#74dde6" strokeWidth="2" />}
+            <circle cx={s.x} cy={s.y} r={s.main ? 10 : 7} fill={s.main ? "#74dde6" : "#FFFFFF"} stroke="#0E2240" strokeWidth="3" />
             <text x={s.x} y={s.y + (s.main ? 34 : -18)} textAnchor="middle" fill="#FFFFFF" fontSize="21" fontWeight="700" fontFamily="var(--font-display)">
               {t.chambers[s.key].short}
             </text>
@@ -86,7 +86,7 @@ export default function Chambers() {
         <div className="flex flex-col gap-3">
           <h2 className="hd text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-tight">{t.chTitle}</h2>
           <p className="max-w-[46ch] text-muted">{t.schedNote}</p>
-          <span className="inline-flex items-center gap-2 self-start rounded-full bg-marigold-soft px-4 py-1.5 text-[0.95rem] font-semibold text-navy">
+          <span className="inline-flex items-center gap-2 self-start rounded-full bg-aqua-soft px-4 py-1.5 text-[0.95rem] font-semibold text-navy">
             {t.todayLbl} {fmtDay(lang, today)}
           </span>
         </div>
@@ -104,7 +104,7 @@ export default function Chambers() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-            <span className="absolute bottom-4 left-4 rounded-full bg-marigold px-4 py-1.5 text-[0.95rem] font-bold text-indigo shadow-[0_6px_16px_rgba(14,34,64,0.2)]">
+            <span className="absolute bottom-4 left-4 rounded-full bg-aqua px-4 py-1.5 text-[0.95rem] font-bold text-indigo shadow-[0_6px_16px_rgba(14,34,64,0.2)]">
               {t.mainCh}
             </span>
           </div>

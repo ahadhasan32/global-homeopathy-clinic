@@ -48,7 +48,7 @@ export default function Header() {
 
           <nav aria-label="Main" className="hidden flex-1 justify-center gap-x-6 text-base font-medium lg:flex">
             {links.map((l) => (
-              <a key={l.href} href={l.href} className="relative py-1 text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-marigold after:transition-transform hover:text-navy hover:after:scale-x-100">
+              <a key={l.href} href={l.href} className="relative py-1 text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-aqua after:transition-transform hover:text-navy hover:after:scale-x-100">
                 {l.label}
               </a>
             ))}
@@ -67,7 +67,7 @@ export default function Header() {
             <a
               href={`${home}#book`}
               onClick={() => open("chamber")}
-              className="liftb hidden min-h-11 items-center rounded-full bg-marigold px-5 font-bold text-indigo hover:text-indigo md:inline-flex"
+              className="liftb hidden min-h-11 items-center rounded-full bg-aqua px-5 font-bold text-indigo hover:text-indigo md:inline-flex"
             >
               {t.bookNow}
             </a>
@@ -96,7 +96,7 @@ export default function Header() {
                 open("chamber");
                 setMenu(false);
               }}
-              className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-marigold font-bold text-indigo hover:text-indigo"
+              className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-aqua font-bold text-indigo hover:text-indigo"
             >
               {t.bookNow}
             </a>
