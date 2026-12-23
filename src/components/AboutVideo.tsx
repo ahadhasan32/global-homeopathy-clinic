@@ -85,7 +85,7 @@ function RxCard() {
   const { t } = useLang();
   const rows = [
     { k: t.lectLbl, v: t.lectVal },
-    { k: <ShieldIcon size={16} className="inline text-leaf" />, v: `${t.certified} · ${t.regNo}` },
+    { k: <><ShieldIcon size={16} className="mr-1 inline text-leaf" />{t.certified}</>, v: t.regNo },
   ];
   return (
     <div className="relative flex flex-col overflow-hidden rounded-[28px] border border-line bg-white">

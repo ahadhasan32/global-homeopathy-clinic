@@ -151,6 +151,8 @@ export function Footer() {
             <span className="hd text-lg font-bold text-white">{t.clinic}</span>
             <span className="text-[0.95rem]">
               {t.drName} · {t.degrees}
+              <br />
+              {t.regNo}
             </span>
             <a href={`tel:${site.serialPhone}`} className="inline-flex items-center gap-2 font-bold text-white hover:text-white">
               <PhoneIcon size={18} />

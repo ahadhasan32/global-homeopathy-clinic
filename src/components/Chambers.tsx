@@ -113,7 +113,7 @@ export default function Chambers() {
               <span className="hd text-[1.5rem] font-bold">{t.chambers.dhaka.name}</span>
               <span className="text-[1rem] text-ink">{t.chambers.dhaka.addr}</span>
               <span className="text-[0.95rem] text-muted">
-                {t.chambers.dhaka.rule} · {t.dhakaHours}
+                {[t.chambers.dhaka.rule, t.dhakaHours].filter(Boolean).join(" · ")}
               </span>
             </span>
             <span className="flex flex-wrap gap-2.5">
