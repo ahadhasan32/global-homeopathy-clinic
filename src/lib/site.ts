@@ -38,6 +38,8 @@ export const site = {
   },
 
   social: {
+    /** WhatsApp chat link: country code + number, digits only. */
+    whatsapp: "https://wa.me/8801711345387",
     facebook: "https://www.facebook.com/GLOBALHOMEOPATHYCLINIC/",
     facebookReview: "https://www.facebook.com/GLOBALHOMEOPATHYCLINIC/reviews",
     /** TODO: real page links */

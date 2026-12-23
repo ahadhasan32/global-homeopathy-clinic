@@ -78,6 +78,12 @@ export const MessageIcon = ({ className, size }: P) => (
     <path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z" />
   </svg>
 );
+export const WhatsAppIcon = ({ className, size = 18 }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M3 21l1.7-4.9A9 9 0 1 1 8 19.4z" />
+    <path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l.8-1.6-2.1-1.1-.9.9a5 5 0 0 1-2.5-2.5l.9-.9-1.1-2.1z" fill="currentColor" stroke="none" />
+  </svg>
+);
 export const FacebookIcon = ({ className, size = 18 }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
     <path d="M14 8V6.5c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H7.5v3.5H10V22h4V11.5h2.8l.5-3.5z" />

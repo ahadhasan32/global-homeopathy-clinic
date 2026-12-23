@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useLang } from "./LangProvider";
-import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, YoutubeIcon } from "./Icons";
+import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, WhatsAppIcon, YoutubeIcon } from "./Icons";
 import { site } from "@/lib/site";
 
 export function Videos() {
@@ -43,6 +43,7 @@ export function Videos() {
           </span>
           <div className="flex flex-wrap gap-2.5">
             {[
+              { href: site.social.whatsapp, label: "WhatsApp", icon: <WhatsAppIcon /> },
               { href: site.social.facebook, label: "Facebook", icon: <FacebookIcon /> },
               { href: site.social.youtube, label: "YouTube", icon: <YoutubeIcon /> },
               { href: site.social.instagram, label: "Instagram", icon: <InstagramIcon /> },
@@ -158,6 +159,10 @@ export function Footer() {
             <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
               <MailIcon size={18} />
               {site.email}
+            </a>
+            <a href={site.social.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
+              <WhatsAppIcon size={18} />
+              WhatsApp
             </a>
             <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
               <FacebookIcon size={18} />
