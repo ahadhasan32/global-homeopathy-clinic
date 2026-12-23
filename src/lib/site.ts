@@ -6,7 +6,7 @@ export const site = {
   url: "https://globalhomeopathyclinic.com",
   serialPhone: "01711345387",
   serialPhoneIntl: "+8801711345387",
-  email: "ghc.clinic2000@gmail.com",
+  email: "ghc.bd2000@gmail.com",
 
   /** Number shown on the telemedicine counter before any online bookings. */
   telemedicineBase: 262,
