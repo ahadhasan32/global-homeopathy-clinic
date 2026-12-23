@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BlogList, BlogShell } from "@/components/Blog";
-import { excerpt, getPosts } from "@/lib/blog";
+import { getPosts, toCard } from "@/lib/blog";
 
 // Read on every visit so a new post shows as soon as it is published.
 export const dynamic = "force-dynamic";
@@ -23,7 +23,7 @@ export default async function BlogPage() {
   return (
     <BlogShell>
       <BlogList
-        posts={posts && posts.map((p) => ({ slug: p.slug, title: p.title, excerpt: excerpt(p.body), image_url: p.image_url, created_at: p.created_at }))}
+        posts={posts && posts.map(toCard)}
       />
     </BlogShell>
   );

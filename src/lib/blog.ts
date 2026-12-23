@@ -26,11 +26,14 @@ export function excerpt(body: string, max = 150): string {
   return text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, "")}…` : text;
 }
 
+/** What a post card shows. */
+export const toCard = (p: Post) => ({ slug: p.slug, title: p.title, excerpt: excerpt(p.body), image_url: p.image_url, created_at: p.created_at });
+
 /** Published posts, newest first. Throws if the database cannot be read. */
-export async function getPosts(): Promise<Post[]> {
+export async function getPosts(limit = 200): Promise<Post[]> {
   const client = db();
   if (!client) throw new Error("database not configured");
-  const { data, error } = await client.from("posts").select("*").eq("published", true).order("created_at", { ascending: false }).limit(200);
+  const { data, error } = await client.from("posts").select("*").eq("published", true).order("created_at", { ascending: false }).limit(limit);
   if (error) throw new Error(error.message);
   return data as Post[];
 }

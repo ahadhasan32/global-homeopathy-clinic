@@ -194,6 +194,9 @@ const bn = {
 
   vidEyebrow: "ভিডিও ও স্বাস্থ্য পরামর্শ",
   vidTitle: "আমাদের ভিডিও",
+  recentTitle: "ডাক্তারের সাম্প্রতিক লেখা",
+  slidePause: "থামান",
+  slidePlay: "চালান",
   blogTitle: "স্বাস্থ্য পরামর্শ ও ব্লগ",
   blogSub: "ডাঃ আনোয়ার এইচ বিশ্বাসের লেখা স্বাস্থ্য ও হোমিওপ্যাথি বিষয়ক পরামর্শ।",
   blogEmpty: "শীঘ্রই নতুন লেখা আসছে।",
@@ -374,6 +377,9 @@ const en: Dict = {
 
   vidEyebrow: "Videos & health advice",
   vidTitle: "Our videos",
+  recentTitle: "Recent articles by the doctor",
+  slidePause: "Pause",
+  slidePlay: "Play",
   blogTitle: "Health advice and blog",
   blogSub: "Articles on health and homeopathy by Dr. Anwar H Biswas.",
   blogEmpty: "New articles are coming soon.",

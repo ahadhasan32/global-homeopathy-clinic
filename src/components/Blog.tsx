@@ -37,6 +37,23 @@ function PostDate({ iso }: { iso: string }) {
   );
 }
 
+export function PostLink({ post }: { post: PostCard }) {
+  return (
+    <Link href={`/blog/${post.slug}`} className="group flex flex-col gap-3 text-ink hover:text-ink">
+      <span className="relative block aspect-[16/10] overflow-hidden rounded-[20px] bg-sky">
+        {post.image_url ? (
+          <Image src={post.image_url} alt="" fill unoptimized className="object-cover" />
+        ) : (
+          <Image src="/images/ghc-logo.png" alt="" width={84} height={84} className="absolute inset-0 m-auto" />
+        )}
+      </span>
+      <PostDate iso={post.created_at} />
+      <span className="hd break-words text-[1.35rem] font-bold leading-snug text-navy group-hover:underline">{post.title}</span>
+      <span className="break-words text-[1rem] text-muted">{post.excerpt}</span>
+    </Link>
+  );
+}
+
 /** posts is null when the database could not be read. */
 export function BlogList({ posts }: { posts: PostCard[] | null }) {
   const { t } = useLang();
@@ -55,18 +72,7 @@ export function BlogList({ posts }: { posts: PostCard[] | null }) {
           <ul className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((p) => (
               <li key={p.slug}>
-                <Link href={`/blog/${p.slug}`} className="group flex flex-col gap-3 text-ink hover:text-ink">
-                  <span className="relative block aspect-[16/10] overflow-hidden rounded-[20px] bg-sky">
-                    {p.image_url ? (
-                      <Image src={p.image_url} alt="" fill unoptimized className="object-cover" />
-                    ) : (
-                      <Image src="/images/ghc-logo.png" alt="" width={84} height={84} className="absolute inset-0 m-auto" />
-                    )}
-                  </span>
-                  <PostDate iso={p.created_at} />
-                  <span className="hd break-words text-[1.35rem] font-bold leading-snug text-navy group-hover:underline">{p.title}</span>
-                  <span className="break-words text-[1rem] text-muted">{p.excerpt}</span>
-                </Link>
+                <PostLink post={p} />
               </li>
             ))}
           </ul>

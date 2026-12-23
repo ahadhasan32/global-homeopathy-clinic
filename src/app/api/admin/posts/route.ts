@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isAdmin } from "@/lib/auth";
@@ -99,6 +100,7 @@ export async function POST(req: Request) {
     await dropImage(g.client, image?.image_path ?? null);
     return dbFail("create", error.message);
   }
+  revalidatePath("/"); // the home page shows recent posts
   return NextResponse.json({ post: data });
 }
 
@@ -134,6 +136,7 @@ export async function PATCH(req: Request) {
     return dbFail("update", error.message);
   }
   if ("image_path" in update) await dropImage(g.client, (current as Post).image_path);
+  revalidatePath("/"); // the home page shows recent posts
   return NextResponse.json({ post: data });
 }
 
@@ -146,5 +149,6 @@ export async function DELETE(req: Request) {
   if (error) return dbFail("delete", error.message);
   if (!data) return fail("not-found", 404);
   await dropImage(g.client, (data as Post).image_path);
+  revalidatePath("/");
   return NextResponse.json({ ok: true });
 }
