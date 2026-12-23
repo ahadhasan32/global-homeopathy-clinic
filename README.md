@@ -13,6 +13,7 @@ Built with **Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Supabase**
 | Clinic settings: phone, fees, bKash number, YouTube IDs, social links, hidden sections | `src/lib/site.ts` |
 | Chamber schedule (Kushtia = 2nd Friday, Daulatpur = 4th Friday, Dhaka other days) | `src/lib/schedule.ts` |
 | Booking API (validates, saves, sends "booking received" SMS) | `src/app/api/bookings/route.ts` |
+| Blog: public pages, and writing posts from `/admin` | `src/app/blog/`, `src/app/admin/BlogAdmin.tsx`, `supabase/migrations/0002_posts.sql` |
 | Email to the clinic for each new booking | `src/lib/email.ts` |
 | Admin page: list bookings, verify TrxID, set date + time (sends SMS), complete/cancel | `/admin` → `src/app/admin/page.tsx` |
 | Day-of reminder SMS (runs 7:00 am Dhaka time) | `src/app/api/cron/reminders/route.ts`, `vercel.json` |

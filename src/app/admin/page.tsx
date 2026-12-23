@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Booking } from "@/lib/db";
 import { fmtDay } from "@/lib/i18n";
+import BlogAdmin from "./BlogAdmin";
 
 const CHAMBER = { dhaka: "ঢাকা", kushtia: "কুষ্টিয়া", daulatpur: "দৌলতপুর" } as const;
 const STATUS: Record<Booking["status"], { label: string; cls: string }> = {
@@ -126,6 +127,8 @@ export default function AdminPage() {
   const [rows, setRows] = useState<Booking[]>([]);
   const [filter, setFilter] = useState<"" | Booking["status"]>("pending");
   const [error, setError] = useState("");
+  const [tab, setTab] = useState<"bookings" | "blog">("bookings");
+  const loggedOut = useCallback(() => setState("login"), []);
 
   const load = useCallback(async () => {
     const r = await fetch(`/api/admin/bookings${filter ? `?status=${filter}` : ""}`, { cache: "no-store" });
@@ -149,9 +152,12 @@ export default function AdminPage() {
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5 px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="hd text-2xl font-bold text-navy">বুকিং তালিকা</h1>
+        <h1 className="hd text-2xl font-bold text-navy">{tab === "blog" ? "ব্লগ" : "বুকিং তালিকা"}</h1>
         <div className="flex gap-2">
-          <button onClick={load} className="min-h-10 rounded-lg border border-line bg-white px-3 font-semibold">রিফ্রেশ</button>
+          <button onClick={() => setTab(tab === "blog" ? "bookings" : "blog")} className="min-h-10 rounded-lg bg-marigold px-4 font-bold text-indigo">
+            {tab === "blog" ? "বুকিং তালিকা" : "ব্লগ লিখুন"}
+          </button>
+          {tab === "bookings" && <button onClick={load} className="min-h-10 rounded-lg border border-line bg-white px-3 font-semibold">রিফ্রেশ</button>}
           <button
             onClick={async () => {
               await fetch("/api/admin/logout", { method: "POST" });
@@ -163,6 +169,9 @@ export default function AdminPage() {
           </button>
         </div>
       </div>
+      {tab === "blog" && state !== "loading" && <BlogAdmin onLoggedOut={loggedOut} />}
+      {tab === "bookings" && (
+        <>
       <div className="flex flex-wrap gap-2">
         {([["pending", "অপেক্ষমাণ"], ["confirmed", "নিশ্চিত"], ["completed", "সম্পন্ন"], ["cancelled", "বাতিল"], ["", "সব"]] as const).map(([k, l]) => (
           <button key={k || "all"} onClick={() => setFilter(k)} className={`min-h-10 rounded-full px-4 font-semibold ${filter === k ? "bg-navy text-white" : "border border-line bg-white"}`}>
@@ -174,6 +183,8 @@ export default function AdminPage() {
       {state === "error" && <p className="text-danger">{error}</p>}
       {state === "ready" && rows.length === 0 && <p className="text-muted">কোনো বুকিং নেই।</p>}
       {state === "ready" && rows.map((b) => <Card key={b.id} b={b} onChange={(nb) => setRows((rs) => rs.map((x) => (x.id === nb.id ? nb : x)))} />)}
+        </>
+      )}
     </div>
   );
 }

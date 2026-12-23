@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useLang } from "./LangProvider";
 import { MenuIcon } from "./Icons";
@@ -12,12 +13,16 @@ export default function Header() {
   const { open } = useBooking();
   const [menu, setMenu] = useState(false);
 
+  // On the blog, section links go back to the home page.
+  const home = usePathname() === "/" ? "" : "/";
+
   const links = [
-    { href: "#about", label: t.nav.about },
-    { href: "#chambers", label: t.nav.chambers },
-    { href: "#tele", label: t.nav.tele },
-    ...(site.show.videos ? [{ href: "#videos", label: t.nav.videos }] : []),
-    { href: "#reviews", label: t.nav.reviews },
+    { href: `${home}#about`, label: t.nav.about },
+    { href: `${home}#chambers`, label: t.nav.chambers },
+    { href: `${home}#tele`, label: t.nav.tele },
+    ...(site.show.videos ? [{ href: `${home}#videos`, label: t.nav.videos }] : []),
+    { href: `${home}#reviews`, label: t.nav.reviews },
+    { href: "/blog", label: t.nav.blog },
   ];
 
   return (
@@ -33,7 +38,7 @@ export default function Header() {
 
       <header className="sticky top-0 z-30 border-b border-line/70 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1200px] items-center gap-3 px-4 py-2.5 sm:px-5 lg:gap-6">
-          <a href="#top" className="flex min-w-0 items-center gap-2.5 text-ink sm:gap-3">
+          <a href={home || "#top"} className="flex min-w-0 items-center gap-2.5 text-ink sm:gap-3">
             <Image src="/images/ghc-logo.png" alt={t.clinic} width={46} height={46} priority className="h-10 w-10 sm:h-[46px] sm:w-[46px]" />
             <span className="flex flex-col leading-tight">
               <span className="hd text-[0.9rem] font-bold text-navy sm:text-[1.05rem]">{t.clinic}</span>
@@ -60,7 +65,7 @@ export default function Header() {
               <span className="hidden sm:inline">{t.langBtn}</span>
             </button>
             <a
-              href="#book"
+              href={`${home}#book`}
               onClick={() => open("chamber")}
               className="liftb hidden min-h-11 items-center rounded-full bg-marigold px-5 font-bold text-indigo hover:text-indigo md:inline-flex"
             >
@@ -86,7 +91,7 @@ export default function Header() {
               </a>
             ))}
             <a
-              href="#book"
+              href={`${home}#book`}
               onClick={() => {
                 open("chamber");
                 setMenu(false);

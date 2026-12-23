@@ -52,7 +52,7 @@ const bn = {
   certified: "সনদপ্রাপ্ত হোমিওপ্যাথিক চিকিৎসক",
   topLeft: "সনদপ্রাপ্ত হোমিওপ্যাথিক চিকিৎসক · ৩০,০০০+ রোগীর আস্থা",
   serialLbl: "সিরিয়াল:",
-  nav: { about: "চিকিৎসক", chambers: "চেম্বার ও সূচি", tele: "টেলিমেডিসিন", videos: "ভিডিও", reviews: "রিভিউ" },
+  nav: { about: "চিকিৎসক", chambers: "চেম্বার ও সূচি", tele: "টেলিমেডিসিন", videos: "ভিডিও", reviews: "রিভিউ", blog: "ব্লগ" },
   bookNow: "সিরিয়াল নিন",
   menu: "মেনু",
 
@@ -197,6 +197,12 @@ const bn = {
 
   vidEyebrow: "ভিডিও ও স্বাস্থ্য পরামর্শ",
   vidTitle: "আমাদের ভিডিও",
+  blogTitle: "স্বাস্থ্য পরামর্শ ও ব্লগ",
+  blogSub: "ডাঃ আনোয়ার এইচ বিশ্বাসের লেখা স্বাস্থ্য ও হোমিওপ্যাথি বিষয়ক পরামর্শ।",
+  blogEmpty: "শীঘ্রই নতুন লেখা আসছে।",
+  blogError: "লেখাগুলো এখন দেখানো যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।",
+  blogAll: "সব লেখা দেখুন",
+  blogCta: "চিকিৎসকের পরামর্শ নিতে চান?",
   followTitle: "আমাদের ফলো করুন",
   followSub: "নিয়মিত স্বাস্থ্য পরামর্শ ও আপডেট পেতে",
   revEyebrow: "রোগীদের অভিজ্ঞতা",
@@ -229,7 +235,7 @@ const en: Dict = {
   certified: "Certified Homeopathic Physician",
   topLeft: "Certified Homeopathic Physician · Trusted by 30,000+ patients",
   serialLbl: "Serial:",
-  nav: { about: "Doctor", chambers: "Chambers & schedule", tele: "Telemedicine", videos: "Videos", reviews: "Reviews" },
+  nav: { about: "Doctor", chambers: "Chambers & schedule", tele: "Telemedicine", videos: "Videos", reviews: "Reviews", blog: "Blog" },
   bookNow: "Get a serial",
   menu: "Menu",
 
@@ -374,6 +380,12 @@ const en: Dict = {
 
   vidEyebrow: "Videos & health advice",
   vidTitle: "Our videos",
+  blogTitle: "Health advice and blog",
+  blogSub: "Articles on health and homeopathy by Dr. Anwar H Biswas.",
+  blogEmpty: "New articles are coming soon.",
+  blogError: "Articles cannot be shown right now. Please try again shortly.",
+  blogAll: "See all articles",
+  blogCta: "Want to consult the doctor?",
   followTitle: "Follow us",
   followSub: "For regular health advice and updates",
   revEyebrow: "Patient stories",
