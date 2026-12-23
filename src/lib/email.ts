@@ -112,11 +112,13 @@ export async function sendBookingEmail(b: Booking): Promise<void> {
       greetingTimeout: 8000,
       socketTimeout: 10000,
     });
-    await transport.sendMail({
+    const sent = await transport.sendMail({
       from: { name: "GHC Website", address: user },
       to: process.env.BOOKING_EMAIL_TO || site.email,
+      cc: process.env.BOOKING_EMAIL_CC || undefined, // set in Vercel: this repo is public
       ...bookingMessage(b),
     });
+    if (sent.rejected.length) console.error(`[email] ${b.ref}: ${sent.rejected.length} recipient(s) rejected`);
   } catch (e) {
     const err = e as { code?: string; message?: string };
     console.error(`[email] failed for ${b.ref}:`, err.code ?? "", err.message ?? "");
