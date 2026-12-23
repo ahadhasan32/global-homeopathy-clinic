@@ -460,7 +460,7 @@ export default function BookingWizard() {
                           ["bkash", t.pBkash, t.pBkashH, "bKash", "bg-bkash", site.onlinePaymentEnabled],
                           ["card", t.pCard, t.pCardH, "CARD", "bg-navy", site.onlinePaymentEnabled],
                         ] as const
-                      ).map(([k, label, hint, logo, logoBg, enabled]) => (
+                      ).filter(([k, , , , , enabled]) => enabled || k === "card").map(([k, label, hint, logo, logoBg, enabled]) => (
                         <button
                           key={k}
                           type="button"
@@ -485,9 +485,16 @@ export default function BookingWizard() {
 
                       {pay === "send" && (
                         <div className="mt-1 flex flex-col gap-2.5 rounded-[14px] border-[1.5px] border-dashed border-bkash bg-[#FFF5F9] px-4 py-3.5">
-                          <span className="text-[0.95rem]">
-                            {t.sendTo} <b className="tabular-nums">{site.bkashNumber || t.bkashMissing}</b>
-                          </span>
+                          <ol className="flex list-decimal flex-col gap-1 pl-5 text-[0.95rem]">
+                            <li>{t.paySteps[0]}</li>
+                            <li>
+                              {t.paySteps[1]} <b className="whitespace-nowrap text-[1.15rem] tabular-nums text-bkash">{site.bkashNumber}</b>
+                            </li>
+                            <li>
+                              {t.paySteps[2]} <b>{money(lang, amount)}</b>
+                            </li>
+                            <li>{t.paySteps[3]}</li>
+                          </ol>
                           <label className="flex flex-col gap-1.5 text-[0.95rem] font-bold">
                             {t.trxLbl}
                             <input

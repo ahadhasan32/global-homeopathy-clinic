@@ -18,8 +18,8 @@ export const site = {
     chamber: 0,
   },
 
-  /** TODO: bKash personal/merchant number patients send money to. */
-  bkashNumber: "",
+  /** bKash merchant number. Patients use "Payment" in the app, not "Send Money". */
+  bkashNumber: "01711345387",
 
   /** Online bKash / card checkout. Turn on once a payment gateway is connected. */
   onlinePaymentEnabled: false,

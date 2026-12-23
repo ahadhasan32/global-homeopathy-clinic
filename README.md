@@ -22,7 +22,7 @@ Built with **Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Supabase**
 ## Booking flow
 
 1. Patient picks **chamber + date** (or telemedicine + Bangladesh/abroad), enters details, pays.
-   Today, payment is **bKash send money + TrxID**. Online bKash/card checkout shows "coming soon"
+   Today, payment is **bKash merchant payment + TrxID**. Online bKash/card checkout shows "coming soon"
    until a gateway is connected (`site.onlinePaymentEnabled`).
 2. The booking is saved with a reference like `GHC-261215-4821`, and the clinic gets an email.
 3. Staff call the patient, then record the date and time (and check any TrxID) in **/admin**.
@@ -41,7 +41,6 @@ Built with **Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Supabase**
 
 ## Before launch, fill in (`src/lib/site.ts` / `src/lib/i18n.ts`)
 
-- `bkashNumber`: the bKash number patients send money to
 - `fees.chamber`: chamber serial fee (0 = pay at the chamber)
 - `youtube.introVideoId` and `youtube.videoIds`
 - `social.*`: Facebook, YouTube, Instagram, Facebook review links
