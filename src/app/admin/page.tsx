@@ -68,8 +68,7 @@ function Card({ b, onChange }: { b: Booking; onChange: (b: Booking) => void }) {
       return;
     }
     onChange(data.booking);
-    const last = data.booking.sms_log?.[data.booking.sms_log.length - 1];
-    if (action === "confirm" || action === "resend") setMsg(last?.ok ? "নিশ্চিত হয়েছে, এসএমএস পাঠানো হয়েছে।" : "নিশ্চিত হয়েছে। এসএমএস যায়নি, রোগীকে কল করুন।");
+    if (action === "confirm") setMsg("সময় সংরক্ষণ হয়েছে।");
   }
 
   const st = STATUS[b.status];
@@ -96,6 +95,9 @@ function Card({ b, onChange }: { b: Booking; onChange: (b: Booking) => void }) {
 
       {(b.status === "pending" || b.status === "confirmed") && (
         <div className="flex flex-wrap items-end gap-2 border-t border-line pt-3">
+          <a href={`tel:${b.phone}`} className="inline-flex min-h-11 items-center rounded-lg bg-green-700 px-4 font-bold text-white hover:text-white">
+            রোগীকে কল করুন
+          </a>
           <label className="flex flex-col text-sm font-semibold">তারিখ
             <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="min-h-11 rounded-lg border border-line px-2 font-normal" />
           </label>
@@ -103,7 +105,7 @@ function Card({ b, onChange }: { b: Booking; onChange: (b: Booking) => void }) {
             <input value={time} onChange={(e) => setTime(e.target.value)} placeholder="যেমন: সন্ধ্যা ৬:৩০" className="min-h-11 rounded-lg border border-line px-2 font-normal" />
           </label>
           <button disabled={busy} onClick={() => act("confirm")} className="min-h-11 rounded-lg bg-navy px-4 font-bold text-white disabled:opacity-60">
-            {b.status === "confirmed" ? "সময় বদলান ও এসএমএস দিন" : "নিশ্চিত করুন ও এসএমএস দিন"}
+            {b.status === "confirmed" ? "সময় বদলান" : "সময় নিশ্চিত করুন"}
           </button>
         </div>
       )}

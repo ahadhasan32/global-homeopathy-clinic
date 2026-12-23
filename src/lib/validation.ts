@@ -15,14 +15,6 @@ export function isIntlPhone(raw: string): boolean {
   return /^\+?\d{8,15}$/.test(normalizePhone(raw));
 }
 
-/** Convert a BD number to 8801XXXXXXXXX for SMS gateways. */
-export function toSmsNumber(raw: string): string | null {
-  const p = normalizePhone(raw).replace(/^\+/, "");
-  if (/^8801[3-9]\d{8}$/.test(p)) return p;
-  if (/^01[3-9]\d{8}$/.test(p)) return "88" + p;
-  return null;
-}
-
 export function isTrxId(raw: string): boolean {
   return /^[A-Z0-9]{8,12}$/.test(toLatinDigits(raw).trim().toUpperCase());
 }

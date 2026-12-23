@@ -162,12 +162,7 @@ export default function BlogAdmin({ onLoggedOut }: { onLoggedOut: () => void }) 
           শিরোনাম
           <input value={title} onChange={(e) => setTitle(e.target.value)} required minLength={3} maxLength={200} className="min-h-12 rounded-lg border-[1.5px] border-line px-3 font-normal" />
         </label>
-        <label className="flex flex-col gap-1.5 font-semibold">
-          লেখা
-          <textarea value={body} onChange={(e) => setBody(e.target.value)} required maxLength={60000} rows={14} className="rounded-lg border-[1.5px] border-line p-3 font-normal leading-relaxed" />
-          <span className="text-sm font-normal text-muted">লেখা পেস্ট করুন। উপশিরোনামের আগে ## এবং তালিকার প্রতিটি লাইনের আগে - দিন। **মোটা লেখা** এভাবে লিখুন।</span>
-        </label>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3 rounded-xl border-2 border-dashed border-line bg-mist p-4">
           <label className="flex flex-col gap-1.5 font-semibold">
             ছবি (ঐচ্ছিক)
             <input ref={fileRef} type="file" accept="image/*" onChange={(e) => pick(e.target.files?.[0])} className="text-base font-normal file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-sky file:px-4 file:font-semibold file:text-navy" />
@@ -191,6 +186,11 @@ export default function BlogAdmin({ onLoggedOut }: { onLoggedOut: () => void }) 
             </div>
           )}
         </div>
+        <label className="flex flex-col gap-1.5 font-semibold">
+          লেখা
+          <textarea value={body} onChange={(e) => setBody(e.target.value)} required maxLength={60000} rows={14} className="rounded-lg border-[1.5px] border-line p-3 font-normal leading-relaxed" />
+          <span className="text-sm font-normal text-muted">লেখা পেস্ট করুন। উপশিরোনামের আগে ## এবং তালিকার প্রতিটি লাইনের আগে - দিন। **মোটা লেখা** এভাবে লিখুন।</span>
+        </label>
         <div className="flex flex-wrap gap-2">
           <button disabled={busy} className="min-h-12 rounded-lg bg-navy px-6 font-bold text-white disabled:opacity-60">
             {busy ? "অপেক্ষা করুন…" : editing ? "পরিবর্তন সংরক্ষণ করুন" : "প্রকাশ করুন"}

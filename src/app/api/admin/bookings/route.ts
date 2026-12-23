@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { db, type Booking } from "@/lib/db";
-import { sendBookingSms } from "@/lib/sms";
 import { parseIso } from "@/lib/schedule";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +20,7 @@ export async function GET(req: Request) {
 
 type Patch = {
   id?: string;
-  action?: "confirm" | "complete" | "cancel" | "verify-payment" | "reject-payment" | "resend";
+  action?: "confirm" | "complete" | "cancel" | "verify-payment" | "reject-payment";
   date?: string;
   time?: string;
   note?: string;
@@ -40,7 +39,6 @@ export async function PATCH(req: Request) {
   const b = current as Booking;
 
   const update: Partial<Booking> = {};
-  let smsKind: "confirmed" | null = null;
 
   switch (body.action) {
     case "confirm": {
@@ -50,14 +48,8 @@ export async function PATCH(req: Request) {
       update.status = "confirmed";
       update.confirmed_date = date;
       update.confirmed_time = time;
-      update.reminder_sent_at = null;
-      smsKind = "confirmed";
       break;
     }
-    case "resend":
-      if (b.status !== "confirmed") return NextResponse.json({ error: "not-confirmed" }, { status: 400 });
-      smsKind = "confirmed";
-      break;
     case "complete":
       update.status = "completed";
       break;
@@ -72,12 +64,6 @@ export async function PATCH(req: Request) {
       break;
   }
   if (typeof body.note === "string") update.admin_note = body.note.slice(0, 500);
-
-  const merged = { ...b, ...update } as Booking;
-  if (smsKind) {
-    const log = await sendBookingSms(smsKind, merged);
-    update.sms_log = [...(b.sms_log || []), log];
-  }
 
   const { data, error } = await client.from("bookings").update(update).eq("id", b.id).select("*").single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

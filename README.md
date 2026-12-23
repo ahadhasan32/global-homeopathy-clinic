@@ -12,11 +12,10 @@ Built with **Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Supabase**
 | All page text, Bangla + English | `src/lib/i18n.ts` |
 | Clinic settings: phone, fees, bKash number, YouTube IDs, social links, hidden sections | `src/lib/site.ts` |
 | Chamber schedule (Kushtia = 2nd Friday, Daulatpur = 4th Friday, Dhaka other days) | `src/lib/schedule.ts` |
-| Booking API (validates, saves, sends "booking received" SMS) | `src/app/api/bookings/route.ts` |
+| Booking API (validates, saves, emails the clinic) | `src/app/api/bookings/route.ts` |
 | Blog: public pages, and writing posts from `/admin` | `src/app/blog/`, `src/app/admin/BlogAdmin.tsx`, `supabase/migrations/0002_posts.sql` |
 | Email to the clinic for each new booking | `src/lib/email.ts` |
-| Admin page: list bookings, verify TrxID, set date + time (sends SMS), complete/cancel | `/admin` → `src/app/admin/page.tsx` |
-| Day-of reminder SMS (runs 7:00 am Dhaka time) | `src/app/api/cron/reminders/route.ts`, `vercel.json` |
+| Admin page: list bookings, verify TrxID, call the patient, set date + time, complete/cancel | `/admin` → `src/app/admin/page.tsx` |
 | Telemedicine counter (base 262 + real confirmed bookings) | `src/lib/stats.ts` |
 | Database table | `supabase/migrations/0001_bookings.sql` |
 
@@ -25,9 +24,8 @@ Built with **Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Supabase**
 1. Patient picks **chamber + date** (or telemedicine + Bangladesh/abroad), enters details, pays.
    Today, payment is **bKash send money + TrxID**. Online bKash/card checkout shows "coming soon"
    until a gateway is connected (`site.onlinePaymentEnabled`).
-2. The booking is saved with a reference like `GHC-261215-4821`, and the patient gets an SMS.
-3. Staff open **/admin**, check the TrxID, set the date and time, press **Confirm** → patient gets the confirmation SMS.
-4. On the appointment day at 7 am, the cron sends a reminder SMS.
+2. The booking is saved with a reference like `GHC-261215-4821`, and the clinic gets an email.
+3. Staff call the patient, then record the date and time (and check any TrxID) in **/admin**.
 
 ## Setup
 

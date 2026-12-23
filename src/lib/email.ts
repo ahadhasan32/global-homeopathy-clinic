@@ -34,7 +34,8 @@ function bookingText(b: Booking): { subject: string; text: string } {
       "",
       ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
       "",
-      `সময় নিশ্চিত করতে অ্যাডমিন পেজ খুলুন: ${site.url}/admin`,
+      `রোগীকে ${b.phone} নম্বরে কল করে সময় জানান।`,
+      `সব বুকিং দেখুন: ${site.url}/admin`,
     ].join("\n"),
   };
 }

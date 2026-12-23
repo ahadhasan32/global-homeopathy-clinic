@@ -34,6 +34,4 @@ export type Booking = {
   confirmed_date: string | null;
   confirmed_time: string | null;
   admin_note: string | null;
-  sms_log: { at: string; kind: string; ok: boolean; info?: string }[];
-  reminder_sent_at: string | null;
 };

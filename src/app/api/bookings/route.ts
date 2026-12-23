@@ -2,7 +2,6 @@ import { after, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
 import { db, type Booking } from "@/lib/db";
 import { sendBookingEmail } from "@/lib/email";
-import { sendBookingSms } from "@/lib/sms";
 import { isValidChamberDate, todayDhaka } from "@/lib/schedule";
 import { site } from "@/lib/site";
 import { isBdMobile, isIntlPhone, isTrxId, normalizePhone } from "@/lib/validation";
@@ -127,9 +126,6 @@ export async function POST(req: Request) {
   // Sent after the response so the patient does not wait for the mail server.
   const saved = inserted;
   after(() => sendBookingEmail(saved));
-
-  const log = await sendBookingSms("booked", inserted);
-  await client.from("bookings").update({ sms_log: [log] }).eq("id", inserted.id);
 
   return NextResponse.json({ ref: inserted.ref });
 }

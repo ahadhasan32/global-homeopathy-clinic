@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLang } from "./LangProvider";
 import { useBooking } from "./BookingContext";
-import { CheckIcon, ClockIcon, MessageIcon, PhoneIcon } from "./Icons";
+import { CheckIcon, ClockIcon, PhoneIcon } from "./Icons";
 import { fmtDay, money, num, toLatinDigits } from "@/lib/i18n";
 import { districtOn, isValidChamberDate, todayDhaka, upcomingDates } from "@/lib/schedule";
 import { site, type Chamber, type Service } from "@/lib/site";
@@ -217,7 +217,7 @@ export default function BookingWizard() {
                       {i < t.tl.length - 1 && <span className="min-h-3.5 w-0.5 flex-1 bg-[#DCE5F2]" />}
                     </span>
                     <span className="flex flex-col pb-3.5 leading-snug">
-                      <span className={`font-bold ${i < 2 ? "text-ink" : "text-muted"}`}>{i === 1 && !needsPayment ? t.tlTimeOnly : x.a}</span>
+                      <span className={`font-bold ${i < 2 ? "text-ink" : "text-muted"}`}>{x.a}</span>
                       <span className="text-sm text-muted">{x.b}</span>
                     </span>
                   </li>
@@ -427,8 +427,8 @@ export default function BookingWizard() {
                     aria-hidden="true"
                   />
                   <span className="flex items-center gap-2.5 text-sm text-muted">
-                    <MessageIcon size={18} className="flex-none text-wa" />
-                    {t.smsNote}
+                    <PhoneIcon size={18} className="flex-none text-wa" />
+                    {t.callNote}
                   </span>
                 </>
               )}
