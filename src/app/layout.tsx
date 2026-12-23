@@ -1,24 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_Da_2, Hind_Siliguri } from "next/font/google";
+import "./fonts.css";
 import "./globals.css";
 import { site } from "@/lib/site";
 
-/** Body text: Hind Siliguri reads clearly at large sizes for older patients. */
-const sans = Hind_Siliguri({
-  subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-bn-sans",
-  display: "swap",
-});
-
-/** Headlines: Baloo Da 2, bold and rounded with standard Bangla numerals. */
-const display = Baloo_Da_2({
-  subsets: ["bengali", "latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-bn-display",
-  display: "swap",
-});
-
+// Body text is Hind Siliguri, headlines are Baloo Da 2 (see fonts.css).
 const title = "গ্লোবাল হোমিওপ্যাথিক ক্লিনিক | ডাঃ আনোয়ার এইচ বিশ্বাস";
 const description =
   "সনদপ্রাপ্ত হোমিওপ্যাথিক চিকিৎসক ডাঃ আনোয়ার এইচ বিশ্বাস (BHMS, MPH)। ২৬+ বছরের অভিজ্ঞতা, ৩০,০০০+ রোগীর আস্থা। ঢাকা (মিরপুর ২), কুষ্টিয়া ও দৌলতপুর চেম্বার এবং দেশ-বিদেশে টেলিমেডিসিন। Global Homeopathic Clinic, Dhaka & Kushtia.";
@@ -86,7 +71,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="bn" className={`${sans.variable} ${display.variable}`}>
+    <html lang="bn">
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
