@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useLang } from "./LangProvider";
 import { useBooking } from "./BookingContext";
-import { CalendarIcon, CheckIcon, ChevronRight, GlobeIcon, PhoneIcon, ShieldIcon } from "./Icons";
+import { CalendarIcon, ChevronRight, GlobeIcon, PhoneIcon, ShieldIcon } from "./Icons";
 import { fmtDay, money } from "@/lib/i18n";
 import { nextDistrictVisit, upcomingDates } from "@/lib/schedule";
 import { site } from "@/lib/site";
@@ -11,11 +11,9 @@ import { site } from "@/lib/site";
 /** Globules settle around the portrait on load, then drift slowly. Positions are % of the portrait box. */
 const GLOBULES = [
   { left: "-7%", top: "34%", size: 30, delay: 0.55, float: 0 },
-  { left: "3%", top: "62%", size: 18, delay: 0.7, float: 1.6 },
   { left: "92%", top: "36%", size: 24, delay: 0.62, float: 0.8 },
   { left: "97%", top: "60%", size: 14, delay: 0.8, float: 2.4 },
   { left: "80%", top: "6%", size: 16, delay: 0.9, float: 3.2 },
-  { left: "-3%", top: "86%", size: 12, delay: 0.95, float: 1.1 },
 ];
 
 function Ticker() {
@@ -92,14 +90,6 @@ export default function Hero() {
                 {t.cta2}
               </a>
             </div>
-            <ul className="anim-text flex flex-col gap-1.5 text-[1rem] text-[#C9D6EA]" style={{ animationDelay: "0.36s" }}>
-              {t.trust.map((x) => (
-                <li key={x} className="inline-flex items-center gap-2">
-                  <CheckIcon size={16} className="text-marigold" />
-                  {x}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Portrait in an arch, with globules */}
@@ -130,6 +120,15 @@ export default function Hero() {
                 }}
               />
             ))}
+
+            {/* Experience seal on the lower left of the portrait */}
+            <div
+              className="anim-text absolute -left-3 bottom-[7%] flex h-[124px] w-[124px] flex-col items-center justify-center rounded-full bg-marigold text-center text-indigo shadow-[0_14px_30px_rgba(6,18,40,0.35)] outline-2 -outline-offset-8 outline-dashed outline-indigo/35 sm:-left-6 sm:h-[148px] sm:w-[148px]"
+              style={{ animationDelay: "0.8s" }}
+            >
+              <span className="hd text-[2.5rem] font-extrabold leading-[1.05] sm:text-[3.1rem]">{t.expNum}</span>
+              <span className="max-w-[88px] text-[0.85rem] font-bold leading-tight sm:max-w-[100px] sm:text-[0.98rem]">{t.expLbl}</span>
+            </div>
 
             {/* Next district visit, in the arch's empty upper-right corner, clear of the headline */}
             <div

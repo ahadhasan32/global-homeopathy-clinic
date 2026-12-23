@@ -101,7 +101,7 @@ function Card({ b, onChange }: { b: Booking; onChange: (b: Booking) => void }) {
         <span className={`rounded-full px-3 py-1 text-sm font-semibold ${st.cls}`}>{st.label}</span>
       </div>
       <div className="grid grid-cols-1 gap-1 text-[0.95rem] sm:grid-cols-2">
-        <span><b>সেবা:</b> {b.service === "tele" ? `টেলিমেডিসিন (${b.location === "abroad" ? "বিদেশ" : "বাংলাদেশ"})` : `${CHAMBER[b.chamber ?? "dhaka"]} চেম্বার`}</span>
+        <span><b>সেবা:</b> {b.service === "tele" ? `অনলাইন চিকিৎসা (${b.location === "abroad" ? "বিদেশ" : "বাংলাদেশ"})` : `${CHAMBER[b.chamber ?? "dhaka"]} চেম্বার`}</span>
         <span><b>তারিখ:</b> {b.appointment_date ? fmtDay("bn", b.appointment_date) : "অ্যাডমিন ঠিক করবেন"}</span>
         <span><b>ফোন:</b> <a className="tabular-nums" href={`tel:${b.phone}`}>{b.phone}</a> · <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
         <span><b>পেমেন্ট:</b> {b.amount ? `৳${b.amount}` : ""} {b.trx_id ? `· TrxID ${b.trx_id}` : ""} · {PAY[b.payment_status]}</span>

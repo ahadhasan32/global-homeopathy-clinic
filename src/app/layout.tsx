@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 // Body text is Hind Siliguri, headlines are Baloo Da 2 (see fonts.css).
 const title = "গ্লোবাল হোমিওপ্যাথিক ক্লিনিক | ডাঃ আনোয়ার এইচ বিশ্বাস";
 const description =
-  "সনদপ্রাপ্ত হোমিওপ্যাথিক চিকিৎসক ডাঃ আনোয়ার এইচ বিশ্বাস (BHMS, MPH)। ২৬+ বছরের অভিজ্ঞতা, ৩০,০০০+ রোগীর আস্থা। ঢাকা (মিরপুর ২), কুষ্টিয়া ও দৌলতপুর চেম্বার এবং দেশ-বিদেশে টেলিমেডিসিন। Global Homeopathic Clinic, Dhaka & Kushtia.";
+  "সনদপ্রাপ্ত হোমিওপ্যাথিক চিকিৎসক ডাঃ আনোয়ার এইচ বিশ্বাস (BHMS, MPH)। ২৬+ বছরের অভিজ্ঞতা, ৩০,০০০+ রোগীর আস্থা। ঢাকা (মিরপুর ২), কুষ্টিয়া ও দৌলতপুর চেম্বার এবং দেশ-বিদেশে অনলাইন চিকিৎসা (টেলিমেডিসিন)। Global Homeopathic Clinic, Dhaka & Kushtia.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "homeopathy doctor Dhaka",
     "homeopathy Kushtia",
     "homeopathic telemedicine Bangladesh",
+    "অনলাইন হোমিও ডাক্তার",
     "Dr. Anwar H Biswas",
     "Global Homeopathic Clinic",
   ],

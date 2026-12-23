@@ -64,7 +64,7 @@ ${payment}
 }
 
 function bookingMessage(b: Booking): { subject: string; text: string; html: string } {
-  const where = b.service === "tele" ? "টেলিমেডিসিন" : CHAMBERS[b.chamber ?? "dhaka"];
+  const where = b.service === "tele" ? "অনলাইন চিকিৎসা" : CHAMBERS[b.chamber ?? "dhaka"];
   const date = b.appointment_date ? fmtDay("bn", b.appointment_date) : "";
   const rows: [string, string | null][] = [
     ["বুকিং নম্বর", b.ref],
