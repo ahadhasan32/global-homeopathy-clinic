@@ -42,8 +42,8 @@ export const site = {
     whatsapp: "https://wa.me/8801711345387",
     facebook: "https://www.facebook.com/GLOBALHOMEOPATHYCLINIC/",
     facebookReview: "https://www.facebook.com/GLOBALHOMEOPATHYCLINIC/reviews",
-    /** TODO: real page links */
-    youtube: "https://www.youtube.com/",
+    youtube: "https://www.youtube.com/@dranwarhbiswas4197",
+    /** TODO: real page link */
     instagram: "https://www.instagram.com/",
   },
 
