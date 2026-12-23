@@ -159,6 +159,10 @@ export function Footer() {
               <MailIcon size={18} />
               {site.email}
             </a>
+            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
+              <FacebookIcon size={18} />
+              Facebook
+            </a>
           </div>
           {(["dhaka", "kushtia", "daulatpur"] as const).map((c) => (
             <div key={c} className="flex flex-col gap-1.5 text-[0.95rem]">

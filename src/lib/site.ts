@@ -38,9 +38,9 @@ export const site = {
   },
 
   social: {
+    facebook: "https://www.facebook.com/GLOBALHOMEOPATHYCLINIC/",
+    facebookReview: "https://www.facebook.com/GLOBALHOMEOPATHYCLINIC/reviews",
     /** TODO: real page links */
-    facebook: "https://www.facebook.com/",
-    facebookReview: "https://www.facebook.com/",
     youtube: "https://www.youtube.com/",
     instagram: "https://www.instagram.com/",
   },
