@@ -168,7 +168,7 @@ export default function BookingWizard() {
           <ol className="mt-1 flex flex-col gap-3">
             {t.howSteps.map((h, i) => (
               <li key={h.a} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-aqua text-sm font-bold text-indigo">{num(lang, i + 1)}</span>
+                <span className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-sun text-sm font-bold text-indigo">{num(lang, i + 1)}</span>
                 <span className="flex flex-col leading-snug">
                   <span className="font-bold">{h.a}</span>
                   <span className="text-sm text-muted">{h.b}</span>

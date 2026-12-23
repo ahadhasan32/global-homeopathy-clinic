@@ -5,7 +5,7 @@
  *   indigo   #0E2240  deep ground for hero, telemedicine, footer (from the GHC logo navy)
  *   navy     #1B3A66  logo navy: headings, primary buttons
  *   brand    #1F5FAE  links and interactive blue
- *   aqua     #74DDE6  the one bright accent: main call to action, ticker (aqua-deep on white)
+ *   sun      #ffd36b  the one bright accent: main call to action, ticker (sun-deep on white)
  *   sky      #DCE8F7  soft surface behind the portrait and chips
  *   leaf     #1E8A5A  "live" and success states
  */
@@ -15,9 +15,9 @@
   --color-navy-deep: #0e2240;
   --color-ink: #13284a;
   --color-brand: #1f5fae;
-  --color-aqua: #74dde6;
-  --color-aqua-deep: #0f8494;
-  --color-aqua-soft: #e2f6f8;
+  --color-sun: #ffd36b;
+  --color-sun-deep: #f2b632;
+  --color-sun-soft: #fff4d9;
   --color-sky: #dce8f7;
   --color-mist: #eef3fa;
   --color-muted: #4a5b7c;
@@ -50,7 +50,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-aqua);
+  outline: 3px solid var(--color-sun);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -74,7 +74,7 @@ section[id] {
 .hero-bg {
   background-color: var(--color-indigo);
   background-image: radial-gradient(ellipse 80% 60% at 85% 10%, rgba(73, 125, 196, 0.35), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(116, 221, 230, 0.1), transparent 70%);
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(255, 211, 107, 0.1), transparent 70%);
 }
 .navy-grad {
   background: var(--color-navy);

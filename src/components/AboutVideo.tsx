@@ -62,16 +62,16 @@ function IntroVideo() {
           <button
             type="button"
             onClick={() => setPlay(true)}
-            className="liftb mt-2 inline-flex min-h-14 items-center gap-3 self-start rounded-full bg-aqua py-0 pl-2 pr-6 font-bold text-indigo"
+            className="liftb mt-2 inline-flex min-h-14 items-center gap-3 self-start rounded-full bg-sun py-0 pl-2 pr-6 font-bold text-indigo"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo text-aqua">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo text-sun">
               <PlayIcon />
             </span>
             {t.videoTitle}
           </button>
         ) : (
           <span className="mt-2 inline-flex items-center gap-2 self-start rounded-full border border-white/25 px-4 py-2 text-[0.95rem] font-semibold text-[#DCE6F5]">
-            <PlayIcon size={14} className="text-aqua" />
+            <PlayIcon size={14} className="text-sun" />
             {t.videoSoon}
           </span>
         )}
@@ -94,7 +94,7 @@ function RxCard() {
           <span className="hd text-[1.6rem] font-bold text-navy">{t.drName}</span>
           <span className="text-[0.98rem] font-semibold text-muted">{t.degrees}</span>
         </span>
-        <span aria-hidden className="-mt-1 font-[Georgia,'Times_New_Roman',serif] text-[3.6rem] font-bold leading-none text-aqua-deep">
+        <span aria-hidden className="-mt-1 font-[Georgia,'Times_New_Roman',serif] text-[3.6rem] font-bold leading-none text-sun-deep">
           ℞
         </span>
       </div>

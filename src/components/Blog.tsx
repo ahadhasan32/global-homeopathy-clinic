@@ -105,7 +105,7 @@ export function PostBody({ body }: { body: string }) {
     if (para.length) out.push(<p key={out.length} className="whitespace-pre-line">{inline(para.join("\n"))}</p>);
     if (list.length)
       out.push(
-        <ul key={out.length} className="flex list-disc flex-col gap-1.5 pl-6 marker:text-aqua-deep">
+        <ul key={out.length} className="flex list-disc flex-col gap-1.5 pl-6 marker:text-sun-deep">
           {list.map((l, i) => <li key={i}>{inline(l)}</li>)}
         </ul>,
       );
@@ -150,7 +150,7 @@ export function BlogPost({ post }: { post: FullPost }) {
         <Image src={post.image_url} alt="" width={post.image_w ?? 1600} height={post.image_h ?? 1000} unoptimized priority className="h-auto w-full rounded-[20px]" />
       )}
       <PostBody body={post.body} />
-      <aside className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-aqua-soft px-6 py-6">
+      <aside className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-sun-soft px-6 py-6">
         <span className="hd text-[1.25rem] font-bold">{t.blogCta}</span>
         {/* A full page load, so the home page scrolls to the booking form. */}
         <a href={`/${"#book"}`} className="liftb inline-flex min-h-12 items-center rounded-full bg-navy px-6 font-bold text-white hover:text-white">{t.bookNow}</a>

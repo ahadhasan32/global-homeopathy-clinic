@@ -39,7 +39,7 @@ function Counter({ value }: { value: number }) {
   }, [value]);
 
   return (
-    <span ref={ref} className="hd text-[clamp(2.6rem,5.5vw,3.6rem)] font-extrabold leading-none tabular-nums text-aqua">
+    <span ref={ref} className="hd text-[clamp(2.6rem,5.5vw,3.6rem)] font-extrabold leading-none tabular-nums text-sun">
       {count(lang, shown)}+
     </span>
   );
@@ -67,14 +67,14 @@ function Arcs() {
       {ARCS.map((d, i) => (
         <g key={d}>
           <path d={d} fill="none" stroke="#2C5288" strokeWidth="1.2" />
-          <path d={d} pathLength={260} className="signal" fill="none" stroke="#74dde6" strokeWidth="2.4" strokeLinecap="round" style={{ animationDelay: `${i * 0.7}s` }} />
+          <path d={d} pathLength={260} className="signal" fill="none" stroke="#ffd36b" strokeWidth="2.4" strokeLinecap="round" style={{ animationDelay: `${i * 0.7}s` }} />
         </g>
       ))}
       {DOTS.map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" fill="#7FA6DA" />
       ))}
-      <circle className="pulse" cx="470" cy="150" r="7" fill="none" stroke="#74dde6" strokeWidth="1.5" />
-      <circle cx="470" cy="150" r="6" fill="#74dde6" />
+      <circle className="pulse" cx="470" cy="150" r="7" fill="none" stroke="#ffd36b" strokeWidth="1.5" />
+      <circle cx="470" cy="150" r="6" fill="#ffd36b" />
     </svg>
   );
 }
@@ -109,7 +109,7 @@ export default function Telemedicine({ servedCount }: { servedCount: number }) {
         <ol className="relative grid grid-cols-1 gap-px overflow-hidden rounded-[22px] bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
           {t.teleSteps.map((s, i) => (
             <li key={s.a} className="flex flex-col gap-2 bg-indigo p-6">
-              <span className="hd text-[1.6rem] font-extrabold leading-none text-aqua">{num(lang, i + 1)}</span>
+              <span className="hd text-[1.6rem] font-extrabold leading-none text-sun">{num(lang, i + 1)}</span>
               <span className="text-[1.15rem] font-bold">{s.a}</span>
               <span className="text-[0.98rem] text-[#C9D6EA]">{s.b}</span>
             </li>
@@ -125,7 +125,7 @@ export default function Telemedicine({ servedCount }: { servedCount: number }) {
           <a
             href="#book"
             onClick={() => open("tele")}
-            className="liftb inline-flex min-h-14 items-center rounded-full bg-aqua px-7 text-lg font-bold text-indigo hover:text-indigo"
+            className="liftb inline-flex min-h-14 items-center rounded-full bg-sun px-7 text-lg font-bold text-indigo hover:text-indigo"
           >
             {t.teleBook}
           </a>

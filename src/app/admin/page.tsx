@@ -178,7 +178,7 @@ export default function AdminPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="hd text-2xl font-bold text-navy">{tab === "blog" ? "ব্লগ" : "বুকিং তালিকা"}</h1>
         <div className="flex gap-2">
-          <button onClick={() => setTab(tab === "blog" ? "bookings" : "blog")} className="min-h-10 rounded-lg bg-aqua px-4 font-bold text-indigo">
+          <button onClick={() => setTab(tab === "blog" ? "bookings" : "blog")} className="min-h-10 rounded-lg bg-sun px-4 font-bold text-indigo">
             {tab === "blog" ? "বুকিং তালিকা" : "ব্লগ লিখুন"}
           </button>
           {tab === "bookings" && <button onClick={load} className="min-h-10 rounded-lg border border-line bg-white px-3 font-semibold">রিফ্রেশ</button>}

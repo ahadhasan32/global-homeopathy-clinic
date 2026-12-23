@@ -38,7 +38,7 @@ function Ticker() {
     </ul>
   );
   return (
-    <div role="region" aria-label={t.nav.chambers} className="ticker relative overflow-hidden bg-aqua py-2.5 text-indigo">
+    <div role="region" aria-label={t.nav.chambers} className="ticker relative overflow-hidden bg-sun py-2.5 text-indigo">
       <div className="ticker-track flex w-max">
         {row(false)}
         {row(true)}
@@ -62,7 +62,7 @@ export default function Hero() {
               className="anim-text inline-flex items-center gap-2 self-start rounded-full border border-white/25 py-1.5 pl-2.5 pr-4 text-[0.95rem] font-semibold text-[#DCE6F5]"
               style={{ animationDelay: "0.05s" }}
             >
-              <ShieldIcon size={18} className="text-aqua" />
+              <ShieldIcon size={18} className="text-sun" />
               {t.certified}
             </span>
             <h1
@@ -78,7 +78,7 @@ export default function Hero() {
               <a
                 href="#book"
                 onClick={() => open("chamber")}
-                className="liftb inline-flex min-h-14 items-center gap-2.5 rounded-full bg-aqua px-7 text-lg font-bold text-indigo hover:text-indigo"
+                className="liftb inline-flex min-h-14 items-center gap-2.5 rounded-full bg-sun px-7 text-lg font-bold text-indigo hover:text-indigo"
               >
                 <CalendarIcon />
                 {t.cta1}
@@ -123,7 +123,7 @@ export default function Hero() {
 
             {/* Experience seal on the lower left of the portrait */}
             <div
-              className="anim-text absolute -left-3 bottom-[7%] flex h-[124px] w-[124px] flex-col items-center justify-center rounded-full bg-aqua text-center text-indigo shadow-[0_14px_30px_rgba(6,18,40,0.35)] outline-2 -outline-offset-8 outline-dashed outline-indigo/35 sm:-left-6 sm:h-[148px] sm:w-[148px]"
+              className="anim-text absolute -left-3 bottom-[7%] flex h-[124px] w-[124px] flex-col items-center justify-center rounded-full bg-sun text-center text-indigo shadow-[0_14px_30px_rgba(6,18,40,0.35)] outline-2 -outline-offset-8 outline-dashed outline-indigo/35 sm:-left-6 sm:h-[148px] sm:w-[148px]"
               style={{ animationDelay: "0.8s" }}
             >
               <span className="hd text-[2.5rem] font-extrabold leading-[1.05] sm:text-[3.1rem]">{t.expNum}</span>
@@ -149,7 +149,7 @@ export default function Hero() {
       <section aria-label="Quick actions" className="mx-auto mt-8 max-w-[1200px] px-6">
         <div className="grid grid-cols-1 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white md:grid-cols-[1.1fr_1fr_1fr] md:divide-x md:divide-y-0">
           <div className="flex items-center gap-3 bg-indigo px-6 py-5 text-white">
-            <span className="hd text-[2.1rem] font-extrabold leading-none text-aqua">{t.trustNum}</span>
+            <span className="hd text-[2.1rem] font-extrabold leading-none text-sun">{t.trustNum}</span>
             <span className="text-[1rem] font-semibold leading-snug text-[#C9D6EA]">{t.trustLbl}</span>
           </div>
           {[
@@ -162,7 +162,7 @@ export default function Hero() {
               onClick={q.onClick}
               className="group flex items-center gap-4 px-5 py-5 text-ink transition-colors hover:bg-mist hover:text-ink"
             >
-              <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-sky text-navy transition-colors group-hover:bg-aqua group-hover:text-indigo">
+              <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-sky text-navy transition-colors group-hover:bg-sun group-hover:text-indigo">
                 {q.icon}
               </span>
               <span className="flex flex-1 flex-col leading-snug">

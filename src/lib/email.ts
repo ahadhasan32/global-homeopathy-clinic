@@ -36,7 +36,7 @@ function bookingHtml(b: Booking, where: string, rows: [string, string | null][])
     )
     .join("");
   const payment = b.trx_id
-    ? `<tr><td style="padding:20px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#e2f6f8" style="padding:14px 16px;border-radius:12px;${font}font-size:15px;line-height:1.6;color:#13284a;">কল করার আগে bKash-এ মিলিয়ে নিন: <b>৳${b.amount}</b>, TrxID <b>${esc(b.trx_id)}</b></td></tr></table></td></tr>`
+    ? `<tr><td style="padding:20px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#fff4d9" style="padding:14px 16px;border-radius:12px;${font}font-size:15px;line-height:1.6;color:#13284a;">কল করার আগে bKash-এ মিলিয়ে নিন: <b>৳${b.amount}</b>, TrxID <b>${esc(b.trx_id)}</b></td></tr></table></td></tr>`
     : "";
   return `<!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>নতুন বুকিং</title></head>
@@ -48,7 +48,7 @@ function bookingHtml(b: Booking, where: string, rows: [string, string | null][])
 <td width="60" valign="middle"><img src="${site.url}/images/ghc-logo.png" width="52" height="52" alt="GHC" style="display:block;border:2px solid #ffffff;border-radius:50%;"></td>
 <td valign="middle" style="padding-left:12px;${font}color:#ffffff;"><span style="font-size:18px;line-height:1.4;font-weight:bold;">গ্লোবাল হোমিওপ্যাথিক ক্লিনিক</span><br><span style="font-size:14px;color:#c5d3ea;">ডাঃ আনোয়ার এইচ বিশ্বাস</span></td>
 </tr></table></td></tr>
-<tr><td bgcolor="#74dde6" style="padding:10px 28px;${font}font-size:16px;font-weight:bold;color:#0e2240;">নতুন বুকিং এসেছে</td></tr>
+<tr><td bgcolor="#ffd36b" style="padding:10px 28px;${font}font-size:16px;font-weight:bold;color:#0e2240;">নতুন বুকিং এসেছে</td></tr>
 <tr><td style="padding:24px 28px 0;${font}">
 <div style="font-size:26px;line-height:1.35;font-weight:bold;color:#1b3a66;word-break:break-word;">${esc(b.patient_name)}</div>
 <div style="padding-top:4px;font-size:22px;line-height:1.4;"><a href="tel:${dial}" style="color:#1f5fae;text-decoration:none;font-weight:bold;">${esc(b.phone)}</a></div>
