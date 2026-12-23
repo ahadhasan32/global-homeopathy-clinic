@@ -19,8 +19,15 @@ const PAY: Record<Booking["payment_status"], string> = {
   not_required: "চেম্বারে পরিশোধ",
 };
 
-function Login({ onDone }: { onDone: () => void }) {
+const LOGIN_ERR: Record<string, string> = {
+  "wrong-password": "পাসওয়ার্ড মেলেনি। “পাসওয়ার্ড দেখান” বক্সে টিক দিয়ে লেখাটি দেখে নিন, তারপর আবার চেষ্টা করুন।",
+  "password-too-short": "Vercel-এ সেট করা ADMIN_PASSWORD ৮ অক্ষরের কম। অন্তত ৮ অক্ষরের পাসওয়ার্ড দিয়ে সাইট আবার প্রকাশ (redeploy) করুন।",
+  "not-configured": "ADMIN_PASSWORD সেট করা হয়নি।",
+};
+
+function Login({ onDone }: { onDone: () => Promise<boolean> }) {
   const [pw, setPw] = useState("");
+  const [show, setShow] = useState(false);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   return (
@@ -30,18 +37,27 @@ function Login({ onDone }: { onDone: () => void }) {
         e.preventDefault();
         setBusy(true);
         setErr("");
-        const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
+        try {
+          const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok) setErr(LOGIN_ERR[data.error] ?? `ত্রুটি: ${r.status}`);
+          else if (!(await onDone())) setErr("পাসওয়ার্ড ঠিক আছে, কিন্তু ব্রাউজার লগইন মনে রাখতে পারছে না। ব্রাউজারের কুকি (cookies) চালু করুন।");
+        } catch {
+          setErr("ইন্টারনেট সংযোগে সমস্যা। আবার চেষ্টা করুন।");
+        }
         setBusy(false);
-        if (r.ok) onDone();
-        else setErr(r.status === 503 ? "ADMIN_PASSWORD সেট করা হয়নি।" : "পাসওয়ার্ড ভুল।");
       }}
     >
       <h1 className="hd text-2xl font-bold text-navy">অ্যাডমিন লগইন</h1>
       <label className="flex flex-col gap-1.5 font-semibold">
         পাসওয়ার্ড
-        <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" className="min-h-12 rounded-lg border-[1.5px] border-line px-3 font-normal" />
+        <input type={show ? "text" : "password"} autoCapitalize="none" autoCorrect="off" spellCheck={false} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" className="min-h-12 rounded-lg border-[1.5px] border-line px-3 font-normal" />
       </label>
-      {err && <p role="alert" className="text-sm text-danger">{err}</p>}
+      <label className="flex items-center gap-2">
+        <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} className="h-5 w-5" />
+        পাসওয়ার্ড দেখান
+      </label>
+      {err && <p role="alert" className="text-danger">{err}</p>}
       <button disabled={busy} className="min-h-12 rounded-lg bg-navy font-bold text-white disabled:opacity-60">{busy ? "…" : "লগইন"}</button>
     </form>
   );
@@ -132,16 +148,22 @@ export default function AdminPage() {
   const [tab, setTab] = useState<"bookings" | "blog">("bookings");
   const loggedOut = useCallback(() => setState("login"), []);
 
+  /** False when the server does not see a login. */
   const load = useCallback(async () => {
     const r = await fetch(`/api/admin/bookings${filter ? `?status=${filter}` : ""}`, { cache: "no-store" });
-    if (r.status === 401) return setState("login");
+    if (r.status === 401) {
+      setState("login");
+      return false;
+    }
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
       setError(data.error === "not-configured" ? "ডাটাবেস সংযুক্ত নয় (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY)।" : String(data.error || r.status));
-      return setState("error");
+      setState("error");
+      return true;
     }
     setRows(data.bookings);
     setState("ready");
+    return true;
   }, [filter]);
 
   useEffect(() => {

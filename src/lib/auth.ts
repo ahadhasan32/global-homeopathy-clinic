@@ -1,12 +1,26 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { toLatinDigits } from "./i18n";
 
 export const ADMIN_COOKIE = "ghc_admin";
 const MAX_AGE = 60 * 60 * 12; // 12 hours
 
+/** Ignores spaces around a pasted password, and accepts digits typed on a Bangla keyboard. */
+const clean = (s: string) => toLatinDigits(s.normalize("NFC")).trim();
+
+function adminPassword(): string {
+  return clean(process.env.ADMIN_PASSWORD ?? "");
+}
+
+/** Why nobody can log in, or null when a usable password is set. */
+export function passwordProblem(): "not-configured" | "password-too-short" | null {
+  const n = adminPassword().length;
+  return n === 0 ? "not-configured" : n < 8 ? "password-too-short" : null;
+}
+
 function secret(): string | null {
-  const s = process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD;
-  return s && s.length >= 8 ? s : null;
+  const s = process.env.ADMIN_SECRET || adminPassword();
+  return s.length >= 8 ? s : null;
 }
 
 function sign(payload: string, key: string): string {
@@ -20,9 +34,8 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 export function checkPassword(input: string): boolean {
-  const pw = process.env.ADMIN_PASSWORD;
-  if (!pw || pw.length < 8) return false;
-  return safeEqual(sign(input, "pw"), sign(pw, "pw"));
+  if (passwordProblem()) return false;
+  return safeEqual(sign(clean(input), "pw"), sign(adminPassword(), "pw"));
 }
 
 export function makeToken(): string | null {
