@@ -15,7 +15,6 @@ export function isIntlPhone(raw: string): boolean {
   return /^\+?\d{8,15}$/.test(normalizePhone(raw));
 }
 
-/** bKash IDs are 10 characters; bank apps (Bangla QR) use other lengths. */
 export function isTrxId(raw: string): boolean {
-  return /^[A-Z0-9]{6,20}$/.test(toLatinDigits(raw).trim().toUpperCase());
+  return /^[A-Z0-9]{8,12}$/.test(toLatinDigits(raw).trim().toUpperCase());
 }

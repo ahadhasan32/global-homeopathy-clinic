@@ -73,8 +73,7 @@ export async function POST(req: Request) {
   let trx_id: string | null = null;
   let payment_status: Booking["payment_status"] = "not_required";
   if (amount > 0) {
-    // Manual payment + TrxID: bKash merchant number or Bangla QR. Both are stored as "send" (the
-    // table allows no "qr" value); the booking email says which account to check.
+    // Only bKash send-money + TrxID is live; online bKash/card checkout comes with a payment gateway.
     payment_method = "send";
     trx_id = str(body.trxId, 20).toUpperCase();
     if (!isTrxId(trx_id)) return NextResponse.json({ error: "trx" }, { status: 400 });
@@ -126,7 +125,7 @@ export async function POST(req: Request) {
 
   // Sent after the response so the patient does not wait for the mail server.
   const saved = inserted;
-  after(() => sendBookingEmail(saved, amount > 0 && body.paymentMethod === "qr"));
+  after(() => sendBookingEmail(saved));
 
   return NextResponse.json({ ref: inserted.ref });
 }

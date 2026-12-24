@@ -21,9 +21,6 @@ export const site = {
   /** bKash merchant number. Patients use "Payment" in the app, not "Send Money". */
   bkashNumber: "01711345387",
 
-  /** Bangla QR (ONE Bank / OK Wallet merchant account). It holds no amount, so the patient types it. */
-  banglaQr: { image: "/images/bangla-qr.png", merchantName: "GLOBAL HOMEOPATHY CLINIC" },
-
   /** Online bKash / card checkout. Turn on once a payment gateway is connected. */
   onlinePaymentEnabled: false,
 
