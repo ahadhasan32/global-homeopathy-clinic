@@ -9,7 +9,7 @@ import { districtOn, isValidChamberDate, todayDhaka, upcomingDates } from "@/lib
 import { site, type Chamber, type Service } from "@/lib/site";
 import { isBdMobile, isIntlPhone, isTrxId } from "@/lib/validation";
 
-type PayMethod = "bkash" | "card" | "send";
+type PayMethod = "bkash" | "card" | "send" | "qr";
 
 const field =
   "min-h-12 w-full rounded-[10px] border-[1.5px] bg-white px-3.5 text-base font-normal text-ink placeholder:text-[#8A97B0]";
@@ -89,10 +89,12 @@ export default function BookingWizard() {
   const nameOk = name.trim().length > 1;
   const amount = tele ? site.fees.telemedicine : site.fees.chamber;
   const needsPayment = amount > 0;
-  const trxOk = !needsPayment || pay !== "send" || isTrxId(trx);
+  const manualPay = pay === "send" || pay === "qr";
+  const trxOk = !needsPayment || !manualPay || isTrxId(trx);
   const stepOk = step === 1 ? dateOk : step === 2 ? nameOk && phoneOk : trxOk;
 
   const totalSteps = needsPayment ? 3 : 2;
+  const steps = pay === "qr" ? t.qrSteps : t.paySteps;
   const labels = (tele ? t.stepsTele : t.stepsCh).slice(0, totalSteps);
   const where = tele ? `${t.tabTele} · ${loc === "abroad" ? t.abroad : t.inBd}` : t.chambers[chamber].name;
   const when = tele ? t.teleTimeNote.split(/[।.]/)[0] : date ? fmtDay(lang, date) : "";
@@ -130,7 +132,7 @@ export default function BookingWizard() {
           age: toLatinDigits(age).trim(),
           problem: problem.trim(),
           paymentMethod: needsPayment ? pay : "chamber",
-          trxId: needsPayment && pay === "send" ? toLatinDigits(trx).trim().toUpperCase() : null,
+          trxId: needsPayment && manualPay ? toLatinDigits(trx).trim().toUpperCase() : null,
           lang,
           website,
         }),
@@ -457,6 +459,7 @@ export default function BookingWizard() {
                       {(
                         [
                           ["send", t.pSend, t.pSendH, "TrxID", "bg-bkash", true],
+                          ["qr", t.pQr, t.pQrH, "QR", "bg-[#0B7A3E]", true],
                           ["bkash", t.pBkash, t.pBkashH, "bKash", "bg-bkash", site.onlinePaymentEnabled],
                           ["card", t.pCard, t.pCardH, "CARD", "bg-navy", site.onlinePaymentEnabled],
                         ] as const
@@ -483,18 +486,35 @@ export default function BookingWizard() {
                         </button>
                       ))}
 
-                      {pay === "send" && (
-                        <div className="mt-1 flex flex-col gap-2.5 rounded-[14px] border-[1.5px] border-dashed border-bkash bg-[#FFF5F9] px-4 py-3.5">
+                      {manualPay && (
+                        <div className={`mt-1 flex flex-col gap-2.5 rounded-[14px] border-[1.5px] border-dashed px-4 py-3.5 ${pay === "qr" ? "border-[#0B7A3E] bg-[#F3FBF6]" : "border-bkash bg-[#FFF5F9]"}`}>
                           <ol className="flex list-decimal flex-col gap-1 pl-5 text-[0.95rem]">
-                            <li>{t.paySteps[0]}</li>
+                            <li>{steps[0]}</li>
                             <li>
-                              {t.paySteps[1]} <b className="whitespace-nowrap text-[1.15rem] tabular-nums text-bkash">{site.bkashNumber}</b>
+                              {steps[1]} {pay === "send" && <b className="whitespace-nowrap text-[1.15rem] tabular-nums text-bkash">{site.bkashNumber}</b>}
                             </li>
                             <li>
-                              {t.paySteps[2]} <b>{money(lang, amount)}</b>
+                              {steps[2]} <b>{money(lang, amount)}</b>
                             </li>
-                            <li>{t.paySteps[3]}</li>
+                            <li>{steps[3]}</li>
                           </ol>
+                          {pay === "qr" && (
+                            <div className="flex flex-col items-center gap-2 text-center">
+                              {/* eslint-disable-next-line @next/next/no-img-element -- must stay pixel-exact to scan */}
+                              <img src={site.banglaQr.image} alt={t.qrAlt} width={240} height={240} className="h-60 w-60 rounded-xl border border-line bg-white" />
+                              <span className="text-sm text-muted">
+                                {t.qrName} <b className="text-ink">{site.banglaQr.merchantName}</b>
+                              </span>
+                              <a
+                                href={site.banglaQr.image}
+                                download="GHC-Bangla-QR.png"
+                                className="liftb flex min-h-11 items-center rounded-[10px] border-[1.5px] border-[#0B7A3E] bg-white px-4 font-semibold text-[#0B7A3E]"
+                              >
+                                {t.qrSave}
+                              </a>
+                              <span className="text-[0.8rem] text-muted">{t.qrSaveH}</span>
+                            </div>
+                          )}
                           <label className="flex flex-col gap-1.5 text-[0.95rem] font-bold">
                             {t.trxLbl}
                             <input

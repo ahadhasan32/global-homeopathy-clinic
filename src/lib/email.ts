@@ -23,7 +23,7 @@ function dialNumber(b: Booking): string {
 }
 
 /** Tables and inline styles only: Gmail and Outlook ignore most other layout. */
-function bookingHtml(b: Booking, where: string, rows: [string, string | null][]): string {
+function bookingHtml(b: Booking, where: string, rows: [string, string | null][], payTo: string): string {
   const dial = dialNumber(b);
   const font = "font-family:'Hind Siliguri','Noto Sans Bengali','Nirmala UI',Vrinda,Arial,sans-serif;";
   const button = (href: string, label: string, bg: string, color: string, size: number) =>
@@ -36,7 +36,7 @@ function bookingHtml(b: Booking, where: string, rows: [string, string | null][])
     )
     .join("");
   const payment = b.trx_id
-    ? `<tr><td style="padding:20px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#fff4d9" style="padding:14px 16px;border-radius:12px;${font}font-size:15px;line-height:1.6;color:#13284a;">কল করার আগে bKash-এ মিলিয়ে নিন: <b>৳${b.amount}</b>, TrxID <b>${esc(b.trx_id)}</b></td></tr></table></td></tr>`
+    ? `<tr><td style="padding:20px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#fff4d9" style="padding:14px 16px;border-radius:12px;${font}font-size:15px;line-height:1.6;color:#13284a;">কল করার আগে ${payTo}-এ মিলিয়ে নিন: <b>৳${b.amount}</b>, TrxID <b>${esc(b.trx_id)}</b></td></tr></table></td></tr>`
     : "";
   return `<!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>নতুন বুকিং</title></head>
@@ -63,7 +63,10 @@ ${payment}
 </td></tr></table></body></html>`;
 }
 
-function bookingMessage(b: Booking): { subject: string; text: string; html: string } {
+function bookingMessage(b: Booking, viaQr: boolean): { subject: string; text: string; html: string } {
+  // Bangla QR money lands in the bank merchant account, not in bKash.
+  const payTo = viaQr ? "ONE Bank / OK Wallet (বাংলা QR)" : "bKash";
+  const trxLabel = `${payTo} TrxID`;
   const where = b.service === "tele" ? "অনলাইন চিকিৎসা" : CHAMBERS[b.chamber ?? "dhaka"];
   const date = b.appointment_date ? fmtDay("bn", b.appointment_date) : "";
   const rows: [string, string | null][] = [
@@ -76,7 +79,7 @@ function bookingMessage(b: Booking): { subject: string; text: string; html: stri
     ["অবস্থান", b.location === "abroad" ? "বিদেশ" : b.location === "bd" ? "বাংলাদেশ" : null],
     ["সমস্যা", b.problem],
     ["ফি", b.amount > 0 ? `৳${b.amount}` : null],
-    ["bKash TrxID", b.trx_id],
+    [trxLabel, b.trx_id],
   ];
   return {
     subject: `নতুন বুকিং: ${b.patient_name}, ${[where, date].filter(Boolean).join(", ")} (${b.ref})`,
@@ -88,12 +91,12 @@ function bookingMessage(b: Booking): { subject: string; text: string; html: stri
       `রোগীকে ${b.phone} নম্বরে কল করে সময় জানান।`,
       `সব বুকিং দেখুন: ${site.url}/admin`,
     ].join("\n"),
-    html: bookingHtml(b, where, rows.filter(([k]) => !["রোগীর নাম", "ফোন", "ফি", "bKash TrxID"].includes(k))),
+    html: bookingHtml(b, where, rows.filter(([k]) => !["রোগীর নাম", "ফোন", "ফি", trxLabel].includes(k)), payTo),
   };
 }
 
 /** Never throws: a mail problem must not break a saved booking. */
-export async function sendBookingEmail(b: Booking): Promise<void> {
+export async function sendBookingEmail(b: Booking, viaQr = false): Promise<void> {
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASSWORD;
   if (!user || !pass) {
@@ -116,7 +119,7 @@ export async function sendBookingEmail(b: Booking): Promise<void> {
       from: { name: "GHC Website", address: user },
       to: process.env.BOOKING_EMAIL_TO || site.email,
       cc: process.env.BOOKING_EMAIL_CC || undefined, // set in Vercel: this repo is public
-      ...bookingMessage(b),
+      ...bookingMessage(b, viaQr),
     });
     if (sent.rejected.length) console.error(`[email] ${b.ref}: ${sent.rejected.length} recipient(s) rejected`);
   } catch (e) {
