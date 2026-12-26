@@ -92,6 +92,12 @@ function bookingMessage(b: Booking): { subject: string; text: string; html: stri
   };
 }
 
+/** Everyone who gets a copy. Both settings can hold several addresses, separated by commas. */
+function copies(): string[] {
+  const all = `${process.env.BOOKING_EMAIL_CC ?? ""},${process.env.BOOKING_EMAIL_EXTRA ?? ""}`.split(",");
+  return [...new Set(all.map((a) => a.trim().toLowerCase()).filter(Boolean))];
+}
+
 /** Never throws: a mail problem must not break a saved booking. */
 export async function sendBookingEmail(b: Booking): Promise<void> {
   const user = process.env.SMTP_USER;
@@ -115,7 +121,7 @@ export async function sendBookingEmail(b: Booking): Promise<void> {
     const sent = await transport.sendMail({
       from: { name: "GHC Website", address: user },
       to: process.env.BOOKING_EMAIL_TO || site.email,
-      cc: process.env.BOOKING_EMAIL_CC || undefined, // set in Vercel: this repo is public
+      cc: copies(), // set in Vercel: this repo is public
       ...bookingMessage(b),
     });
     if (sent.rejected.length) console.error(`[email] ${b.ref}: ${sent.rejected.length} recipient(s) rejected`);
