@@ -35,6 +35,17 @@ import caseAnkle from "@/photos/case-ankle.webp";
 import caseSole from "@/photos/case-sole.webp";
 import caseSwelling from "@/photos/case-swelling.webp";
 import caseHeel from "@/photos/case-heel.webp";
+import veilForehead from "@/photos/veil/case-forehead.webp";
+import veilCheek from "@/photos/veil/case-cheek.webp";
+import veilTongue from "@/photos/veil/case-tongue.webp";
+import veilLip from "@/photos/veil/case-lip.webp";
+import veilHand from "@/photos/veil/case-hand.webp";
+import veilBumps from "@/photos/veil/case-bumps.webp";
+import veilPalm from "@/photos/veil/case-palm.webp";
+import veilAnkle from "@/photos/veil/case-ankle.webp";
+import veilSole from "@/photos/veil/case-sole.webp";
+import veilSwelling from "@/photos/veil/case-swelling.webp";
+import veilHeel from "@/photos/veil/case-heel.webp";
 
 /**
  * Every photo on the site, with its caption. The files in src/photos are already cropped,
@@ -82,19 +93,22 @@ export const patientPhotos: Photo[] = [
   { img: with4, cap: DAULATPUR },
 ];
 
+/** `veil` is a small, heavily blurred copy shown until the visitor taps to see the photo. */
+export type CasePhoto = Photo & { veil: StaticImageData };
+
 /** Captions name the affected area only. They are not a diagnosis. */
-export const casePhotos: Photo[] = [
-  { img: caseBumps, cap: { bn: "ত্বকে গুটি", en: "Bumps on the skin" } },
-  { img: caseForehead, cap: { bn: "কপালে কালো দাগ", en: "Dark patches on the forehead" }, pos: "50% 40%" },
-  { img: caseCheek, cap: { bn: "গালে লালচে দাগ", en: "Redness on the cheek" } },
-  { img: caseHand, cap: { bn: "হাত ও আঙুলে কালচে দাগ", en: "Dark patches on the hand" }, pos: "50% 70%" },
-  { img: caseAnkle, cap: { bn: "পায়ে মোটা, খসখসে ত্বক", en: "Thick, rough skin on the leg" } },
-  { img: caseSole, cap: { bn: "পায়ের তলার শক্ত ত্বক", en: "Hardened skin on the sole" } },
-  { img: caseHeel, cap: { bn: "গোড়ালিতে ক্ষত", en: "Sore on the heel" }, pos: "60% 50%" },
-  { img: caseSwelling, cap: { bn: "পা ফোলা", en: "Swelling of the foot" }, pos: "50% 60%" },
-  { img: casePalm, cap: { bn: "হাতের তালুতে ঘা", en: "Sore on the palm" }, pos: "50% 25%" },
-  { img: caseTongue, cap: { bn: "জিহ্বায় সাদাটে আবরণ", en: "Whitish coating on the tongue" }, pos: "50% 70%" },
-  { img: caseLip, cap: { bn: "ঠোঁট ও মুখের চারপাশে ক্ষত", en: "Sores around the mouth" }, pos: "50% 60%" },
+export const casePhotos: CasePhoto[] = [
+  { img: caseBumps, veil: veilBumps, cap: { bn: "ত্বকে গুটি", en: "Bumps on the skin" } },
+  { img: caseForehead, veil: veilForehead, cap: { bn: "কপালে কালো দাগ", en: "Dark patches on the forehead" }, pos: "50% 40%" },
+  { img: caseCheek, veil: veilCheek, cap: { bn: "গালে লালচে দাগ", en: "Redness on the cheek" } },
+  { img: caseHand, veil: veilHand, cap: { bn: "হাত ও আঙুলে কালচে দাগ", en: "Dark patches on the hand" }, pos: "50% 70%" },
+  { img: caseAnkle, veil: veilAnkle, cap: { bn: "পায়ে মোটা, খসখসে ত্বক", en: "Thick, rough skin on the leg" } },
+  { img: caseSole, veil: veilSole, cap: { bn: "পায়ের তলার শক্ত ত্বক", en: "Hardened skin on the sole" } },
+  { img: caseHeel, veil: veilHeel, cap: { bn: "গোড়ালিতে ক্ষত", en: "Sore on the heel" }, pos: "60% 50%" },
+  { img: caseSwelling, veil: veilSwelling, cap: { bn: "পা ফোলা", en: "Swelling of the foot" }, pos: "50% 60%" },
+  { img: casePalm, veil: veilPalm, cap: { bn: "হাতের তালুতে ঘা", en: "Sore on the palm" }, pos: "50% 25%" },
+  { img: caseTongue, veil: veilTongue, cap: { bn: "জিহ্বায় সাদাটে আবরণ", en: "Whitish coating on the tongue" }, pos: "50% 70%" },
+  { img: caseLip, veil: veilLip, cap: { bn: "ঠোঁট ও মুখের চারপাশে ক্ষত", en: "Sores around the mouth" }, pos: "50% 60%" },
 ];
 
 export const foundationPhotos: { hospital: Photo; orphanage: Photo; library: Photo } = {

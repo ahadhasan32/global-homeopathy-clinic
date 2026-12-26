@@ -118,3 +118,9 @@ export const CloseIcon = ({ className, size }: P) => (
     <path d="M6 6l12 12M18 6 6 18" />
   </svg>
 );
+export const EyeIcon = ({ className, size }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
