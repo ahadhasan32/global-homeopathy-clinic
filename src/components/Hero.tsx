@@ -15,7 +15,7 @@ function HeroSlider() {
 
   return (
     <div role="group" aria-roledescription="carousel" aria-label={t.photosLbl} className="flex min-w-0 flex-col md:overflow-hidden md:rounded-[28px] md:bg-white/[0.07] short:overflow-hidden short:rounded-[20px] short:bg-white/[0.07]">
-      <ul ref={track} className="snap-row flex h-[clamp(190px,calc(100svh-463px),400px)] stubby:h-[246px] gap-1 md:h-[clamp(300px,62svh,520px)] short:h-[clamp(190px,calc(100svh-210px),260px)]">
+      <ul ref={track} className="snap-row flex h-[clamp(190px,calc(100svh-385px-var(--hero-extra,0px)),400px)] stubby:h-[246px] gap-1 md:h-[clamp(300px,62svh,520px)] short:h-[clamp(190px,calc(100svh-210px),260px)]">
         {[...heroPhotos, heroPhotos[0]].map((p, i) => (
           <li key={i} aria-hidden={i === n || undefined} className="relative h-full w-full flex-none snap-start snap-always bg-navy">
             <Image
@@ -63,7 +63,6 @@ export default function Hero() {
         <div className="mx-auto grid max-w-[1200px] items-center md:grid-cols-2 md:gap-10 md:px-6 md:py-10 lg:gap-14 lg:py-14 short:grid-cols-2 short:items-start short:gap-6 short:px-5 short:py-5">
           <div className="flex min-w-0 flex-col gap-3.5 px-5 pb-9 pt-1 md:order-first md:gap-6 md:p-0 short:order-first short:gap-3.5 short:p-0">
             <h1 className="hd text-[clamp(1.7rem,7.4vw,2.4rem)] font-extrabold leading-[1.18] md:text-[clamp(2.2rem,4.4vw,3.6rem)] short:text-[clamp(1.45rem,3.6vw,2rem)]">{t.heroTitle}</h1>
-            <p className="max-w-[40ch] text-[1rem] leading-normal text-[#C9D6EA] md:text-[1.2rem] md:leading-relaxed short:hidden">{t.heroSub}</p>
             <div className="flex flex-wrap gap-2.5 md:gap-3">
               <a
                 href="#book"
@@ -71,7 +70,7 @@ export default function Hero() {
                 className="liftb inline-flex min-h-13 md:min-h-14 short:min-h-12 flex-[1_1_160px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-sun px-6 text-lg font-bold text-indigo hover:text-indigo md:flex-none"
               >
                 <CalendarIcon />
-                {t.heroBook}
+                {t.bookNow}
               </a>
               <a
                 href="#chambers"

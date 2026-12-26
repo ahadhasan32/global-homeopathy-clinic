@@ -17,13 +17,9 @@ import with2 from "@/photos/with-2.webp";
 import with3 from "@/photos/with-3.webp";
 import with4 from "@/photos/with-4.webp";
 import with5 from "@/photos/with-5.webp";
-import with6 from "@/photos/with-6.webp";
-import with7 from "@/photos/with-7.webp";
 import foundationHospital from "@/photos/foundation-hospital.webp";
-import foundationOrphanage from "@/photos/foundation-orphanage.webp";
+import foundationMadrasa from "@/photos/foundation-madrasa.webp";
 import foundationLibrary from "@/photos/foundation-library.webp";
-import foundationSpeech from "@/photos/foundation-speech.webp";
-import libraryReaders from "@/photos/library-readers.webp";
 import caseForehead from "@/photos/case-forehead.webp";
 import caseCheek from "@/photos/case-cheek.webp";
 import caseTongue from "@/photos/case-tongue.webp";
@@ -48,7 +44,7 @@ import veilSwelling from "@/photos/veil/case-swelling.webp";
 import veilHeel from "@/photos/veil/case-heel.webp";
 
 /**
- * Every photo on the site, with its caption. The files in src/photos are already cropped,
+ * Every photo on the site, with its caption. Each one is used in one place only. The files in src/photos are already cropped,
  * compressed and stripped of location data. Patient faces in the "case" photos are blurred
  * inside the image file itself: never replace one with an unblurred original.
  */
@@ -77,19 +73,20 @@ export const chamberPhotos: Record<"dhaka" | "kushtia" | "daulatpur", Photo> = {
   daulatpur: { img: chamberDaulatpur, cap: DAULATPUR, pos: "50% 25%" },
 };
 
-export const collegePhoto: Photo = {
-  img: collegeColleagues,
-  cap: { bn: "সরকারি হোমিওপ্যাথিক মেডিকেল কলেজ, মিরপুর ১৪, ঢাকা", en: "Govt. Homeopathic Medical College, Mirpur 14, Dhaka" },
-};
+/** Where the doctor teaches. */
+export const collegePhotos: Photo[] = [
+  { img: collegeColleagues, cap: { bn: "সরকারি হোমিওপ্যাথিক মেডিকেল কলেজ, মিরপুর ১৪", en: "Govt. Homeopathic Medical College, Mirpur 14" } },
+  { img: collegeOffice, cap: { bn: "কলেজে ডাক্তারের কক্ষ", en: "The doctor's room at the college" }, pos: "50% 25%" },
+  { img: collegeHospital, cap: { bn: "মেডিকেল কলেজ হাসপাতাল", en: "The medical college hospital" } },
+  { img: collegeGate, cap: { bn: "মেডিকেল কলেজের প্রধান ফটক", en: "Main gate of the medical college" }, pos: "50% 40%" },
+];
 
 /** Patients who agreed to be shown with the doctor. */
 export const patientPhotos: Photo[] = [
   { img: with2, cap: DHAKA, pos: "50% 25%" },
-  { img: with7, cap: DAULATPUR },
-  { img: with1, cap: DHAKA, pos: "50% 25%" },
   { img: with5, cap: DAULATPUR },
+  { img: with1, cap: DHAKA, pos: "50% 25%" },
   { img: with3, cap: DHAKA, pos: "50% 15%" },
-  { img: with6, cap: DAULATPUR },
   { img: with4, cap: DAULATPUR },
 ];
 
@@ -111,35 +108,8 @@ export const casePhotos: CasePhoto[] = [
   { img: caseLip, veil: veilLip, cap: { bn: "ঠোঁট ও মুখের চারপাশে ক্ষত", en: "Sores around the mouth" }, pos: "50% 60%" },
 ];
 
-export const foundationPhotos: { hospital: Photo; orphanage: Photo; library: Photo } = {
-  hospital: {
-    img: foundationHospital,
-    cap: { bn: "আবুল হোসেন বিশ্বাস মেমোরিয়াল হসপিটাল", en: "Abul Hossain Biswas Memorial Hospital" },
-    pos: "40% 45%",
-  },
-  orphanage: { img: foundationOrphanage, cap: { bn: "এতিমখানার মাদ্রাসা", en: "The orphanage's madrasa" }, pos: "45% 50%" },
-  library: { img: foundationLibrary, cap: { bn: "হাফিজ স্মৃতি পাঠাগার", en: "Hafiz Smriti Library" }, pos: "45% 40%" },
-};
-
-export type GalleryGroup = "dhaka" | "kushtia" | "daulatpur" | "college" | "foundation";
-
-/** Photo page. Everything that does not need to be on the home page lives here. */
-export const gallery: Record<GalleryGroup, Photo[]> = {
-  dhaka: [heroPhotos[0], chamberPhotos.dhaka, patientPhotos[0], patientPhotos[2], patientPhotos[4]],
-  kushtia: [heroPhotos[1], chamberPhotos.kushtia],
-  daulatpur: [heroPhotos[2], chamberPhotos.daulatpur, patientPhotos[1], patientPhotos[3], patientPhotos[5], patientPhotos[6]],
-  college: [
-    heroPhotos[3],
-    { img: collegeOffice, cap: { bn: "কলেজে ডাক্তারের কক্ষ", en: "The doctor's room at the college" }, pos: "50% 25%" },
-    { img: collegeHospital, cap: { bn: "মেডিকেল কলেজ হাসপাতাল, মিরপুর ১৪", en: "Medical college hospital, Mirpur 14" } },
-    { img: collegeGate, cap: { bn: "মেডিকেল কলেজের প্রধান ফটক", en: "Main gate of the medical college" }, pos: "50% 40%" },
-    collegePhoto,
-  ],
-  foundation: [
-    foundationPhotos.hospital,
-    foundationPhotos.orphanage,
-    { img: foundationSpeech, cap: { bn: "পুরস্কার বিতরণী অনুষ্ঠান, জুলাই ২০২৬", en: "Prize-giving ceremony, July 2026" } },
-    foundationPhotos.library,
-    { img: libraryReaders, cap: { bn: "পাঠাগারে পাঠকেরা", en: "Readers at the library" } },
-  ],
-};
+export const foundationPhotos: Photo[] = [
+  { img: foundationHospital, cap: { bn: "আবুল হোসেন বিশ্বাস মেমোরিয়াল হসপিটাল", en: "Abul Hossain Biswas Memorial Hospital" }, pos: "85% 50%" },
+  { img: foundationMadrasa, cap: { bn: "শেরপুর দারুল উলুম মাদ্রাসা", en: "Sherpur Darul Ulum Madrasa" }, pos: "45% 50%" },
+  { img: foundationLibrary, cap: { bn: "হাফিজ স্মৃতি পাঠাগার", en: "Hafiz Smriti Library" }, pos: "45% 40%" },
+];

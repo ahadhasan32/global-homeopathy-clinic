@@ -195,3 +195,10 @@ section[id] {
     transition: none;
   }
 }
+
+/* The English headline takes one more line on phones, so the first photo gives up that height. */
+@media (max-width: 767px) {
+  html[lang="en"] {
+    --hero-extra: 44px;
+  }
+}

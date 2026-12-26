@@ -127,7 +127,7 @@ export default function Telemedicine({ servedCount }: { servedCount: number }) {
             onClick={() => open("tele")}
             className="liftb inline-flex min-h-14 flex-[1_1_100%] items-center justify-center rounded-full bg-sun sm:flex-none px-7 text-lg font-bold text-indigo hover:text-indigo"
           >
-            {t.teleBook}
+            {t.bookNow}
           </a>
         </div>
         <p className="relative max-w-[70ch] text-[0.98rem] text-[#C9D6EA]">{t.anywhere}</p>

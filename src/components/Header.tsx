@@ -22,7 +22,6 @@ export default function Header() {
     { href: `${home}#tele`, label: t.nav.tele },
     ...(site.show.videos ? [{ href: `${home}#videos`, label: t.nav.videos }] : []),
     { href: `${home}#patients`, label: t.nav.patients },
-    { href: "/gallery", label: t.nav.photos },
     { href: "/blog", label: t.nav.blog },
   ];
 

@@ -6,8 +6,8 @@ import { useLang } from "./LangProvider";
 import { useBooking } from "./BookingContext";
 import { NavIcon } from "./Icons";
 import { chamberPhotos } from "@/lib/photos";
-import { fmtDate, fmtDay, monthName, num } from "@/lib/i18n";
-import { nextDistrictVisit, parseIso, todayDhaka, upcomingDates } from "@/lib/schedule";
+import { monthName, num } from "@/lib/i18n";
+import { parseIso, todayDhaka, upcomingDates } from "@/lib/schedule";
 import { site, type Chamber } from "@/lib/site";
 
 /** Adds "in-view" once the element scrolls into view, so CSS can start its animation. */
@@ -36,13 +36,13 @@ function useInView<T extends Element>() {
  * Schematic map of the doctor's circuit: daily in Dhaka, then across the Padma
  * to Kushtia (2nd Friday) and Daulatpur (4th Friday). Positions are roughly geographic.
  */
-function RouteMap({ kDate, dDate }: { kDate: string; dDate: string }) {
-  const { t, lang } = useLang();
+function RouteMap() {
+  const { t } = useLang();
   const { ref, seen } = useInView<HTMLDivElement>();
   const stops = [
-    { key: "dhaka" as const, x: 452, y: 150, main: true, sub: "", tx: 452, ty: 184, anchor: "middle" as const },
-    { key: "kushtia" as const, x: 178, y: 118, main: false, sub: fmtDate(lang, kDate), tx: 190, ty: 94, anchor: "start" as const },
-    { key: "daulatpur" as const, x: 92, y: 62, main: false, sub: fmtDate(lang, dDate), tx: 92, ty: 26, anchor: "middle" as const },
+    { key: "dhaka" as const, x: 452, y: 150, main: true, tx: 452, ty: 184, anchor: "middle" as const },
+    { key: "kushtia" as const, x: 178, y: 118, main: false, tx: 190, ty: 94, anchor: "start" as const },
+    { key: "daulatpur" as const, x: 92, y: 62, main: false, tx: 92, ty: 26, anchor: "middle" as const },
   ];
   return (
     <div ref={ref} className={`relative overflow-hidden rounded-[24px] bg-indigo text-white ${seen ? "in-view" : ""}`}>
@@ -60,9 +60,6 @@ function RouteMap({ kDate, dDate }: { kDate: string; dDate: string }) {
             <text x={s.tx} y={s.ty} textAnchor={s.anchor} fill="#FFFFFF" fontSize="21" fontWeight="700" fontFamily="var(--font-display)">
               {t.chambers[s.key].short}
             </text>
-            <text x={s.tx} y={s.ty + 19} textAnchor={s.anchor} fill="#B9C9E2" fontSize="15" fontFamily="var(--font-sans)">
-              {s.sub}
-            </text>
           </g>
         ))}
       </svg>
@@ -77,24 +74,26 @@ export default function Chambers() {
   const { open } = useBooking();
   const [tab, setTab] = useState<Chamber>("dhaka");
   const today = todayDhaka();
-  const dates = { kushtia: upcomingDates("kushtia", 3, today), daulatpur: upcomingDates("daulatpur", 3, today) };
-  const next = nextDistrictVisit(today);
+  const next = { kushtia: upcomingDates("kushtia", 1, today)[0], daulatpur: upcomingDates("daulatpur", 1, today)[0] };
 
   return (
     <section id="chambers" className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 pb-6 pt-14 md:px-6 md:pt-20">
       <div className="grid items-end gap-6 lg:grid-cols-[1fr_1.15fr]">
         <div className="flex flex-col gap-3">
           <h2 className="hd text-[clamp(1.7rem,3.4vw,2.6rem)] font-bold leading-tight">{t.chTitle}</h2>
-          <p className="max-w-[46ch] text-muted">{t.schedNote}</p>
-          <p className="self-start rounded-2xl bg-sun-soft px-4 py-2 text-[0.98rem] font-semibold leading-snug text-navy">
-            {t.chambers.dhaka.short}: {t.anyDay}{t.dhakaHours && `, ${t.dhakaHours}`}
-          </p>
-          <p className="text-[0.95rem] text-muted">
-            {t.nextDistrict}: {t.chambers[next.chamber].short}, {fmtDay(lang, next.date)}
-          </p>
+          <ul className="flex flex-col gap-1 text-[1.05rem] leading-snug md:text-[1.15rem]">
+            {(["kushtia", "daulatpur"] as const).map((c) => (
+              <li key={c} className="flex items-baseline gap-2.5">
+                <span aria-hidden className="h-2 w-2 flex-none -translate-y-0.5 rounded-full bg-sun-deep" />
+                <span>
+                  <b>{t.chambers[c].short}:</b> {t.chambers[c].rule}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="hidden lg:block">
-          <RouteMap kDate={dates.kushtia[0]} dDate={dates.daulatpur[0]} />
+          <RouteMap />
         </div>
       </div>
 
@@ -119,8 +118,7 @@ export default function Chambers() {
       <div className="grid gap-5 lg:grid-cols-3">
         {CHAMBERS.map((c) => {
           const photo = chamberPhotos[c];
-          const visits = c === "dhaka" ? null : dates[c];
-          const p = visits && parseIso(visits[0])!;
+          const p = c === "dhaka" ? null : parseIso(next[c])!;
           return (
             <article
               key={c}
@@ -146,18 +144,13 @@ export default function Chambers() {
                   </span>
                 </div>
                 <p className="text-[1rem] leading-snug text-ink">{t.chambers[c].addr}</p>
-                {visits && (
-                  <p className="text-[0.95rem] text-muted">
-                    {t.laterDates} {visits.slice(1).map((d) => fmtDate(lang, d)).join(", ")}
-                  </p>
-                )}
                 <div className="mt-auto flex flex-col gap-2">
                   <a
                     href="#book"
                     onClick={() => open("chamber", c)}
                     className={`liftb flex min-h-13 items-center justify-center rounded-full px-4 text-center font-bold leading-tight ${c === "dhaka" ? "bg-sun text-indigo hover:text-indigo" : "bg-navy text-white hover:text-white"}`}
                   >
-                    {c === "dhaka" ? t.bookAny : t.bookThis}
+                    {t.bookNow}
                   </a>
                   <a
                     href={site.maps[c]}

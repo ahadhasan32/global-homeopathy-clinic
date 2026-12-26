@@ -90,10 +90,3 @@ export function isValidChamberDate(chamber: Chamber, iso: string, from = todayDh
   if (chamber === "dhaka") return districtOn(iso) === null;
   return districtOn(iso) === chamber;
 }
-
-/** The next district chamber visit across both district chambers. */
-export function nextDistrictVisit(from = todayDhaka()): { chamber: Exclude<Chamber, "dhaka">; date: string } {
-  const k = upcomingDates("kushtia", 1, from)[0];
-  const d = upcomingDates("daulatpur", 1, from)[0];
-  return k <= d ? { chamber: "kushtia", date: k } : { chamber: "daulatpur", date: d };
-}

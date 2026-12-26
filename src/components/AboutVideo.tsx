@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "./LangProvider";
 import { PauseIcon, PlayIcon, ShieldIcon } from "./Icons";
 import poster from "@/photos/chamber-work-poster.webp";
-import { collegePhoto } from "@/lib/photos";
+import { collegePhotos } from "@/lib/photos";
+import { Slideshow } from "./Photos";
 import { site } from "@/lib/site";
 
 /** The clinic's YouTube intro. Shown instead of the chamber clip once site.youtube.introVideoId is set. */
@@ -124,24 +124,18 @@ function RxCard() {
 }
 
 export default function AboutVideo() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const intro = site.youtube.introVideoId;
   return (
-    <section id="about" className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-12 md:px-6 md:py-16">
-      <h2 className="hd text-[clamp(1.7rem,3.4vw,2.6rem)] font-bold leading-tight">{intro ? t.aboutTitle : t.meetTitle}</h2>
-      <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-start">
-        {intro ? <IntroVideo id={intro} /> : <ChamberClip />}
-        <RxCard />
+    <section id="about" className="flex flex-col gap-8 py-12 md:py-16">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-5 md:px-6">
+        <h2 className="hd text-[clamp(1.7rem,3.4vw,2.6rem)] font-bold leading-tight">{intro ? t.aboutTitle : t.meetTitle}</h2>
+        <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-start">
+          {intro ? <IntroVideo id={intro} /> : <ChamberClip />}
+          <RxCard />
+        </div>
       </div>
-      <figure className="grid overflow-hidden rounded-[24px] border border-line bg-white md:grid-cols-[1.35fr_1fr]">
-        <span className="relative block aspect-[16/10] bg-sky md:aspect-auto md:min-h-[260px]">
-          <Image src={collegePhoto.img} alt="" fill placeholder="blur" sizes="(max-width: 767px) 92vw, 680px" className="object-cover" />
-        </span>
-        <figcaption className="flex flex-col justify-center gap-1 px-5 py-5 leading-snug md:px-8">
-          <span className="hd text-[1.2rem] font-bold text-navy md:text-[1.45rem]">{collegePhoto.cap[lang]}</span>
-          <span className="text-muted">{t.collegeLine}</span>
-        </figcaption>
-      </figure>
+      <Slideshow photos={collegePhotos} label={t.lectLbl} />
     </section>
   );
 }
