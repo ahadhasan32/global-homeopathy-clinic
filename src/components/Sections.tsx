@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useBooking } from "./BookingContext";
 import { useLang } from "./LangProvider";
 import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, WhatsAppIcon, YoutubeIcon } from "./Icons";
 import { site } from "@/lib/site";
@@ -12,7 +14,7 @@ export function Videos() {
   const showVideos = site.show.videos && ids.length > 0;
 
   return (
-    <section id="videos" className="bg-navy px-6 py-12 text-white">
+    <section id="videos" className="bg-navy px-5 py-10 text-white md:px-6 md:py-12">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-7">
         {showVideos && (
           <>
@@ -46,8 +48,9 @@ export function Videos() {
               { href: site.social.whatsapp, label: "WhatsApp", icon: <WhatsAppIcon /> },
               { href: site.social.facebook, label: "Facebook", icon: <FacebookIcon /> },
               { href: site.social.youtube, label: "YouTube", icon: <YoutubeIcon /> },
+              // Hidden until site.social.instagram points at a real page.
               { href: site.social.instagram, label: "Instagram", icon: <InstagramIcon /> },
-            ].map((s) => (
+            ].filter((s) => new URL(s.href).pathname !== "/").map((s) => (
               <a
                 key={s.label}
                 href={s.href}
@@ -66,43 +69,12 @@ export function Videos() {
   );
 }
 
-export function Reviews() {
-  const { t } = useLang();
-  return (
-    <section id="reviews" className="px-6 py-12">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
-        {site.show.reviews && (
-          <div>
-            
-            <h2 className="hd mt-1 text-[clamp(1.75rem,3vw,2.25rem)] font-bold">{t.revTitle}</h2>
-          </div>
-        )}
-        <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-4 rounded-[28px] bg-sun-soft px-8 py-7 text-ink">
-          <span className="flex flex-col leading-snug">
-            <span className="hd text-[1.4rem] font-bold">{t.fbTitle}</span>
-            <span className="text-[0.98rem] text-muted">{t.fbSub}</span>
-          </span>
-          <a
-            href={site.social.facebookReview}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="liftb inline-flex min-h-13 items-center gap-2.5 rounded-full bg-navy px-6 font-bold text-white hover:text-white"
-          >
-            <FacebookIcon size={20} />
-            {t.fbBtn}
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function Faq() {
   const { t } = useLang();
   const [open, setOpen] = useState(0);
   return (
-    <section aria-labelledby="faq-title" className="mx-auto grid max-w-[1200px] gap-x-12 gap-y-6 px-6 py-20 lg:grid-cols-[0.8fr_1.2fr]">
-      <h2 id="faq-title" className="hd text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-tight">
+    <section aria-labelledby="faq-title" className="mx-auto grid max-w-[1200px] gap-x-12 gap-y-6 px-5 py-14 md:px-6 md:py-20 lg:grid-cols-[0.8fr_1.2fr]">
+      <h2 id="faq-title" className="hd text-[clamp(1.7rem,3.4vw,2.6rem)] font-bold leading-tight">
         {t.faqTitle}
       </h2>
       <div className="flex flex-col border-t border-line">
@@ -143,7 +115,7 @@ export function Faq() {
 export function Footer() {
   const { t } = useLang();
   return (
-    <footer className="bg-indigo px-6 pb-28 pt-16 text-[#C5D3EA] md:pb-12">
+    <footer className="bg-indigo px-5 pb-[calc(84px+env(safe-area-inset-bottom))] pt-12 md:px-6 md:pt-16 text-[#C5D3EA] md:pb-12">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8">
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-3">
@@ -154,19 +126,19 @@ export function Footer() {
               <br />
               {t.regNo}
             </span>
-            <a href={`tel:${site.serialPhone}`} className="inline-flex items-center gap-2 font-bold text-white hover:text-white">
+            <a href={`tel:${site.serialPhone}`} className="-my-1.5 inline-flex min-h-11 items-center gap-2 font-bold text-white hover:text-white">
               <PhoneIcon size={18} />
               {site.serialPhone}
             </a>
-            <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
+            <a href={`mailto:${site.email}`} className="-my-1.5 inline-flex min-h-11 items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
               <MailIcon size={18} />
               {site.email}
             </a>
-            <a href={site.social.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
+            <a href={site.social.whatsapp} target="_blank" rel="noopener noreferrer" className="-my-1.5 inline-flex min-h-11 items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
               <WhatsAppIcon size={18} />
               WhatsApp
             </a>
-            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
+            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="-my-1.5 inline-flex min-h-11 items-center gap-2 font-semibold text-[#9FC6F2] hover:text-white">
               <FacebookIcon size={18} />
               Facebook
             </a>
@@ -176,11 +148,9 @@ export function Footer() {
               <span className="font-bold text-white">{t.chambers[c].name}</span>
               <span>{t.chambers[c].addr}</span>
               <span>{t.chambers[c].rule}</span>
-              {c === "dhaka" && (
-                <a href={site.maps.dhakaLink} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#9FC6F2] hover:text-white">
-                  {t.directions}
-                </a>
-              )}
+              <a href={site.maps[c]} target="_blank" rel="noopener noreferrer" className="-mt-1.5 inline-flex min-h-11 items-center self-start font-semibold text-[#9FC6F2] hover:text-white">
+                {t.directions}
+              </a>
             </div>
           ))}
         </div>
@@ -193,15 +163,45 @@ export function Footer() {
   );
 }
 
-export function FloatingCall() {
+/**
+ * Phones only: call, WhatsApp and booking always within thumb reach. A full-width bar with its own
+ * space at the bottom of the page, so it never sits on top of a card. It steps aside while the
+ * booking form is on screen, because the form has its own buttons.
+ */
+export function BottomBar() {
   const { t } = useLang();
+  const { open } = useBooking();
+  const [away, setAway] = useState(false);
+  const home = usePathname() === "/" ? "" : "/";
+
+  useEffect(() => {
+    const form = document.getElementById("book");
+    if (!form) return;
+    const io = new IntersectionObserver(([e]) => setAway(e.isIntersecting), { rootMargin: "-35% 0px -20% 0px" });
+    io.observe(form);
+    return () => io.disconnect();
+  }, []);
+
+  const item = "flex min-h-[60px] min-w-0 items-center justify-center gap-2 px-1 text-[0.98rem] font-bold leading-tight tiny:gap-1.5 tiny:text-[0.86rem] max-md:short:min-h-[50px]";
   return (
-    <a
-      href={`tel:${site.serialPhone}`}
-      className="liftb fixed bottom-4 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-sun pl-4 pr-5 font-bold text-indigo shadow-[0_10px_26px_rgba(14,34,64,0.35)] hover:text-indigo md:hidden"
+    <nav
+      aria-label={t.bookNow}
+      inert={away}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] transition-transform duration-300 motion-reduce:transition-none md:hidden ${away ? "translate-y-full" : ""}`}
     >
-      <PhoneIcon />
-      {t.fab}
-    </a>
+      <div className="grid grid-cols-[1fr_1.15fr_1.35fr]">
+        <a href={`tel:${site.serialPhone}`} className={`${item} text-navy hover:text-navy`}>
+          <PhoneIcon size={20} className="flex-none" />
+          {t.barCall}
+        </a>
+        <a href={site.social.whatsapp} target="_blank" rel="noopener noreferrer" className={`${item} border-l border-line text-wa hover:text-wa`}>
+          <WhatsAppIcon size={20} className="flex-none" />
+          WhatsApp
+        </a>
+        <a href={`${home}#book`} onClick={() => open("chamber")} className={`${item} bg-sun text-indigo hover:text-indigo`}>
+          {t.barBook}
+        </a>
+      </div>
+    </nav>
   );
 }

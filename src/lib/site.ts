@@ -25,9 +25,11 @@ export const site = {
   onlinePaymentEnabled: false,
 
   maps: {
-    dhakaLink: "https://maps.app.goo.gl/dsiY7E3DwF6hU8Sp9",
-    dhakaEmbed:
-      "https://www.google.com/maps?q=Ruhani+Super+Market,+Mirpur+2,+Dhaka&z=16&output=embed",
+    dhaka: "https://maps.app.goo.gl/dsiY7E3DwF6hU8Sp9",
+    // Choudhury Nurun Nahar General Hospital
+    kushtia: "https://www.google.com/maps?cid=14911923198128892899",
+    // Abul Hossain Biswas Memorial Hospital
+    daulatpur: "https://www.google.com/maps?cid=1756709741241235968",
   },
 
   youtube: {

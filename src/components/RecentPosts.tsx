@@ -88,9 +88,9 @@ export default function RecentPosts({ posts }: { posts: PostCard[] }) {
   );
 
   return (
-    <section aria-labelledby="recent-title" className="mx-auto flex max-w-[1200px] flex-col gap-7 px-6 pb-8 pt-20">
+    <section aria-labelledby="recent-title" className="mx-auto flex max-w-[1200px] flex-col gap-7 px-5 pb-6 pt-6 md:px-6 md:pt-10">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <h2 id="recent-title" className="hd text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-tight">
+        <h2 id="recent-title" className="hd text-[clamp(1.7rem,3.4vw,2.6rem)] font-bold leading-tight">
           {t.recentTitle}
         </h2>
         <span className="flex items-center gap-5">

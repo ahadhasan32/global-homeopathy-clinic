@@ -6,7 +6,8 @@ import AboutVideo from "@/components/AboutVideo";
 import Chambers from "@/components/Chambers";
 import Telemedicine from "@/components/Telemedicine";
 import BookingWizard from "@/components/BookingWizard";
-import { Faq, FloatingCall, Footer, Reviews, Videos } from "@/components/Sections";
+import { BottomBar, Faq, Footer, Videos } from "@/components/Sections";
+import { Conditions, Foundation, Patients } from "@/components/Photos";
 import RecentPosts from "@/components/RecentPosts";
 import { getPosts, toCard } from "@/lib/blog";
 import { getTelemedicineCount } from "@/lib/stats";
@@ -29,17 +30,19 @@ export default async function HomePage() {
         <Header />
         <main>
           <Hero />
-          <AboutVideo />
           <Chambers />
+          <AboutVideo />
+          <Patients />
+          <Conditions />
           <Telemedicine servedCount={servedCount} />
           <BookingWizard />
-          <Videos />
+          <Foundation />
           <RecentPosts posts={posts.map(toCard)} />
-          <Reviews />
           <Faq />
+          <Videos />
         </main>
         <Footer />
-        <FloatingCall />
+        <BottomBar />
       </BookingProvider>
     </LangProvider>
   );

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookingProvider } from "./BookingContext";
 import Header from "./Header";
 import { LangProvider, useLang } from "./LangProvider";
-import { FloatingCall, Footer } from "./Sections";
+import { BottomBar, Footer } from "./Sections";
 
 export type PostCard = {
   slug: string;
@@ -22,7 +22,7 @@ export function BlogShell({ children }: { children: React.ReactNode }) {
         <Header />
         <main className="min-h-[60vh]">{children}</main>
         <Footer />
-        <FloatingCall />
+        <BottomBar />
       </BookingProvider>
     </LangProvider>
   );

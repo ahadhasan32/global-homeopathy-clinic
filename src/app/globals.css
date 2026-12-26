@@ -1,11 +1,18 @@
 @import "tailwindcss";
 
+/* A phone held sideways: very little height */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+/* Upright phones with a short screen (iPhone SE) */
+@custom-variant stubby (@media (orientation: portrait) and (max-width: 767px) and (max-height: 600px));
+/* The narrowest phones (320px and folded phones) */
+@custom-variant tiny (@media (max-width: 359px));
+
 /*
  * Palette
  *   indigo   #0E2240  deep ground for hero, telemedicine, footer (from the GHC logo navy)
  *   navy     #1B3A66  logo navy: headings, primary buttons
  *   brand    #1F5FAE  links and interactive blue
- *   sun      #ffd36b  the one bright accent: main call to action, ticker (sun-deep on white)
+ *   sun      #ffd36b  the one bright accent: main call to action (sun-deep on white)
  *   sky      #DCE8F7  soft surface behind the portrait and chips
  *   leaf     #1E8A5A  "live" and success states
  */
@@ -42,6 +49,8 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  /* keep content clear of the notch when the phone is turned sideways */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 
 /* Display face: Baloo Da 2, bold and rounded. */
@@ -83,102 +92,15 @@ section[id] {
   background: var(--color-indigo);
 }
 
-/* ---------- Globules: the sugar pills of homeopathy ---------- */
-.globule {
-  position: absolute;
-  border-radius: 999px;
-  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f4f7fc 38%, #c9d8ee 78%, #a9bfdf 100%);
-  box-shadow: 0 6px 14px rgba(6, 18, 40, 0.28);
+/* ---------- Swipeable photo rows ---------- */
+.snap-row {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
-
-/* ---------- Hero: one orchestrated page-load moment ---------- */
-@keyframes arch-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes doc-rise {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes globule-drop {
-  0% {
-    opacity: 0;
-    transform: translateY(-120px) scale(0.6);
-  }
-  70% {
-    opacity: 1;
-    transform: translateY(6px) scale(1.04);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes globule-float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -10px;
-  }
-}
-@keyframes text-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.anim-arch {
-  animation: arch-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.anim-doc {
-  animation: doc-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
-}
-.anim-text {
-  animation: text-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.anim-globule {
-  animation: globule-drop 0.9s cubic-bezier(0.3, 0.8, 0.3, 1.2) both, globule-float 7s ease-in-out infinite;
-}
-.anim-orbit {
-  animation: orbit 80s linear infinite;
-}
-
-/* ---------- Schedule ticker ---------- */
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.ticker-track {
-  animation: ticker 38s linear infinite;
-}
-.ticker:hover .ticker-track,
-.ticker:focus-within .ticker-track {
-  animation-play-state: paused;
+.snap-row::-webkit-scrollbar {
+  display: none;
 }
 
 /* ---------- Route map: the doctor's monthly trips ---------- */
@@ -231,6 +153,13 @@ section[id] {
   animation: signal 3.6s linear infinite;
 }
 
+/* ---------- Date field: with a mouse and keyboard, show the browser's own text while typing ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .date-field:focus-within .date-face {
+    display: none;
+  }
+}
+
 /* ---------- FAQ: smooth open/close ---------- */
 .accordion {
   display: grid;
@@ -248,12 +177,6 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-  .anim-arch,
-  .anim-doc,
-  .anim-text,
-  .anim-globule,
-  .anim-orbit,
-  .ticker-track,
   .pulse,
   .signal {
     animation: none !important;

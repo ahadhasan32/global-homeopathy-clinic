@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLang } from "./LangProvider";
 import { useBooking } from "./BookingContext";
-import { CheckIcon, ClockIcon, PhoneIcon } from "./Icons";
+import { CalendarIcon, CheckIcon, ClockIcon, PhoneIcon } from "./Icons";
 import { fmtDay, money, num, toLatinDigits } from "@/lib/i18n";
 import { districtOn, isValidChamberDate, todayDhaka, upcomingDates } from "@/lib/schedule";
 import { site, type Chamber, type Service } from "@/lib/site";
@@ -33,7 +33,7 @@ function Choice({
       aria-pressed={on}
       disabled={disabled}
       onClick={onClick}
-      className={`liftb flex min-h-14 flex-col items-center justify-center rounded-xl border-[1.5px] px-2 py-1.5 leading-tight font-bold disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`liftb flex min-h-14 flex-col items-center justify-center rounded-xl border-[1.5px] px-2 py-1.5 leading-tight font-bold tiny:px-1 tiny:text-[0.92rem] disabled:cursor-not-allowed disabled:opacity-50 ${
         on ? "border-navy bg-navy text-white" : "border-[#C9D6EA] bg-white text-navy"
       }`}
     >
@@ -107,6 +107,14 @@ export default function BookingWizard() {
   async function next() {
     if (!stepOk) {
       setTried(true);
+      // The error may be above the visible part of the screen: take the patient to it.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const bad = document.querySelector<HTMLElement>('#book [aria-invalid="true"]');
+          bad?.scrollIntoView({ block: "center" });
+          bad?.focus({ preventScroll: true });
+        }),
+      );
       return;
     }
     setTried(false);
@@ -160,12 +168,13 @@ export default function BookingWizard() {
   const border = (bad: boolean) => (bad ? "border-danger" : "border-[#C9D6EA]");
 
   return (
-    <section id="book" className="bg-mist px-6 py-20">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap gap-9">
-        <div className="flex flex-[1_1_320px] flex-col gap-4">
-          <h2 className="hd text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-tight">{t.bookTitle}</h2>
-          <p className="text-muted">{t.bookSub}</p>
-          <ol className="mt-1 flex flex-col gap-3">
+    <section id="book" className="bg-mist px-4 py-12 md:px-6 md:py-20">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 md:flex-row md:flex-wrap md:gap-9">
+        {/* On phones the form comes straight after the heading; the steps and the call button follow it */}
+        <div className="contents min-w-0 md:flex md:flex-[1_1_300px] md:flex-col md:gap-4">
+          <h2 className="hd px-1 md:px-0 text-[clamp(1.7rem,3.4vw,2.6rem)] font-bold leading-tight">{t.bookTitle}</h2>
+          <p className="-mt-2 px-1 text-muted md:mt-0 md:px-0">{t.bookSub}</p>
+          <ol className="order-2 mt-3 flex flex-col gap-3 px-1 md:order-none md:mt-1 md:px-0">
             {t.howSteps.map((h, i) => (
               <li key={h.a} className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-sun text-sm font-bold text-indigo">{num(lang, i + 1)}</span>
@@ -178,14 +187,14 @@ export default function BookingWizard() {
           </ol>
           <a
             href={`tel:${site.serialPhone}`}
-            className="mt-1 flex items-center gap-3 rounded-full border border-line bg-white px-4 py-3.5 font-semibold text-ink hover:text-ink"
+            className="order-2 mt-1 flex items-center gap-3 rounded-full border border-line md:order-none bg-white px-4 py-3.5 font-semibold text-ink hover:text-ink"
           >
             <PhoneIcon className="text-brand" />
             {t.callBook}
           </a>
         </div>
 
-        <div className="flex min-w-0 flex-[1.5_1_480px] flex-col gap-5 rounded-[28px] border border-line bg-white p-[clamp(18px,3vw,32px)]">
+        <div className="order-1 flex w-full min-w-0 md:order-none md:w-auto md:flex-[1.5_1_480px] flex-col gap-5 rounded-[28px] border border-line bg-white p-[clamp(18px,3vw,32px)]">
           {doneRef ? (
             <div className="flex flex-col gap-5" role="status">
               <div className="flex items-center gap-3.5">
@@ -242,7 +251,7 @@ export default function BookingWizard() {
                     type="button"
                     aria-selected={service === s}
                     onClick={() => switchService(s)}
-                    className={`min-h-12 flex-1 rounded-[9px] font-semibold ${service === s ? "bg-navy text-white" : "text-navy"}`}
+                    className={`min-h-12 flex-1 rounded-[9px] px-1 font-semibold leading-snug tiny:text-[0.88rem] ${service === s ? "bg-navy text-white" : "text-navy"}`}
                   >
                     {s === "chamber" ? t.tabCh : t.tabTele}
                   </button>
@@ -288,15 +297,22 @@ export default function BookingWizard() {
                     <span className="text-[0.95rem] font-bold">{isDhaka ? t.dateAny : t.dateFixed}</span>
                     {isDhaka ? (
                       <>
-                        <input
-                          type="date"
-                          min={today}
-                          value={dhakaDate}
-                          onChange={(e) => setDhakaDate(e.target.value)}
-                          aria-label={t.dateAny}
-                          aria-invalid={(tried && !dateOk) || blocked}
-                          className={`${field} max-w-[280px] ${border((tried && !dateOk) || blocked)}`}
-                        />
+                        {/* iPhones leave an empty date input blank, so the hint and the chosen date are drawn on top */}
+                        <span className="date-field relative block w-full md:max-w-[340px]">
+                          <input
+                            type="date"
+                            min={today}
+                            value={dhakaDate}
+                            onChange={(e) => setDhakaDate(e.target.value)}
+                            aria-label={t.dateAny}
+                            aria-invalid={(tried && !dateOk) || blocked}
+                            className={`${field} block h-14 appearance-none ${border((tried && !dateOk) || blocked)}`}
+                          />
+                          <span aria-hidden="true" className={`date-face pointer-events-none absolute inset-[2px] flex items-center gap-2.5 rounded-lg bg-white px-3 ${dhakaDate ? "font-semibold text-ink" : "text-muted"}`}>
+                            <CalendarIcon className="flex-none text-brand" />
+                            <span className="min-w-0 truncate">{dhakaDate ? fmtDay(lang, dhakaDate) : t.dateTap}</span>
+                          </span>
+                        </span>
                         <span className="text-sm text-muted">{t.dhakaNote}</span>
                       </>
                     ) : (

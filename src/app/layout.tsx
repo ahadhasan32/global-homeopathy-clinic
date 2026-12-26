@@ -42,6 +42,7 @@ export const viewport: Viewport = {
   themeColor: "#0E2240",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 const jsonLd = {
@@ -61,7 +62,7 @@ const jsonLd = {
     addressLocality: "Dhaka",
     addressCountry: "BD",
   },
-  hasMap: site.maps.dhakaLink,
+  hasMap: site.maps.dhaka,
   employee: {
     "@type": "Physician",
     name: "Dr. Anwar H Biswas",

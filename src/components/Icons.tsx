@@ -108,3 +108,13 @@ export const MailIcon = ({ className, size }: P) => (
     <path d="m22 7-10 6L2 7" />
   </svg>
 );
+export const PauseIcon = ({ className, size = 18 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+    <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+  </svg>
+);
+export const CloseIcon = ({ className, size }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
