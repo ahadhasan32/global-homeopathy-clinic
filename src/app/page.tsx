@@ -7,7 +7,7 @@ import Chambers from "@/components/Chambers";
 import Telemedicine from "@/components/Telemedicine";
 import BookingWizard from "@/components/BookingWizard";
 import { BottomBar, Faq, Footer, Videos } from "@/components/Sections";
-import { Conditions, Foundation, Patients } from "@/components/Photos";
+import { Camps, Conditions, Foundation, Patients } from "@/components/Photos";
 import RecentPosts from "@/components/RecentPosts";
 import { getPosts, toCard } from "@/lib/blog";
 import { getTelemedicineCount } from "@/lib/stats";
@@ -36,6 +36,7 @@ export default async function HomePage() {
           <Conditions />
           <Telemedicine servedCount={servedCount} />
           <BookingWizard />
+          <Camps />
           <Foundation />
           <RecentPosts posts={posts.map(toCard)} />
           <Faq />

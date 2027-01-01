@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useLang } from "./LangProvider";
 import { ChevronRight, EyeIcon, FacebookIcon, PauseIcon, PlayIcon } from "./Icons";
 import { Dots, useSlider } from "./Slider";
-import { casePhotos, foundationPhotos, patientPhotos, type CasePhoto, type Photo } from "@/lib/photos";
+import { campPhotos, casePhotos, foundationPhotos, patientPhotos, type CasePhoto, type Photo } from "@/lib/photos";
 import { site } from "@/lib/site";
 
 const h2 = "hd text-[clamp(1.7rem,3.4vw,2.6rem)] font-bold leading-tight";
@@ -168,6 +168,19 @@ export function Conditions() {
 }
 
 /** The doctor's work in his home village: the hospital, the madrasa and the library. */
+export function Camps() {
+  const { t } = useLang();
+  return (
+    <section id="camps" className="py-12 md:py-16">
+      <div className={`${wrap} mb-6 flex flex-col gap-2`}>
+        <h2 className={h2}>{t.campTitle}</h2>
+        <p className="max-w-[52ch] text-muted">{t.campSub}</p>
+      </div>
+      <Slideshow photos={campPhotos} label={t.campTitle} />
+    </section>
+  );
+}
+
 export function Foundation() {
   const { t } = useLang();
   return (
